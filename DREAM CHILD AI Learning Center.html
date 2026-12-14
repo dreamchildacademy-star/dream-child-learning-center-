@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DREAM CHILD AI Learning Center | ட்ரீம் சைல்ட் ஏஐ கற்றல் மையம்</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans Tamil & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dc: {
+              teal: '#0F4C5C',
+              tealDark: '#09323D',
+              tealLight: '#E6F2F5',
+              indigo: '#2B2D42',
+              amber: '#E36414',
+              amberLight: '#FFF3E8',
+              gold: '#FB8B24',
+              cream: '#FDFBF7'
+            }
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans Tamil"', 'sans-serif'],
+            tamil: ['"Noto Sans Tamil"', '"Inter"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FDFBF7;
+      font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
+      color: #1E293B;
+    }
+    .tamil {
+      font-family: 'Noto Sans Tamil', 'Inter', sans-serif;
+      line-height: 1.7;
+    }
+    .card-surface {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 76, 92, 0.12);
+      box-shadow: 0 10px 28px -10px rgba(15, 76, 92, 0.08);
+    }
+    .btn-teal {
+      background: linear-gradient(135deg, #0F4C5C 0%, #17687D 100%);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-teal:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -4px rgba(15, 76, 92, 0.35);
+    }
+    .btn-amber {
+      background: linear-gradient(135deg, #E36414 0%, #FB8B24 100%);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-amber:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -4px rgba(227, 100, 20, 0.35);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Banner (No alert() used) -->
+  <div id="toast-box" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. BRANDED HEADER & QUICK VIEW SWITCHER                               -->
+  <!-- ===================================================================== -->
+  <header class="bg-dc-teal text-white sticky top-0 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHomeView()">
+        <div class="w-11 h-11 rounded-2xl bg-dc-amber flex items-center justify-center text-white shadow-inner shrink-0">
+          <i class="fa-solid fa-seedling text-xl"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-lg sm:text-xl tracking-tight leading-none">DREAM CHILD</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-white/15 px-2 py-0.5 rounded-full text-amber-200">AI Learning Center</span>
+          </div>
+          <p class="text-xs text-teal-100 tamil mt-0.5">பெற்றோர்களையும் குழந்தைகளையும் இணைக்கும் அறிவுப் பாலம்</p>
+        </div>
+      </div>
+
+      <!-- Quick Switcher Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="switchTopView('portal')" id="nav-btn-portal" class="px-3.5 py-2 rounded-xl bg-white text-dc-teal text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
+          <i class="fa-solid fa-house-user"></i>
+          <span>Parent / Student Portal</span>
+        </button>
+
+        <button onclick="switchTopView('admin')" id="nav-btn-admin" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-users-gear text-amber-300"></i>
+          <span>Center Admin / IDs</span>
+        </button>
+
+        <!-- Active Logged-In Pill -->
+        <div id="active-user-pill" class="hidden items-center gap-2 pl-2 border-l border-white/20">
+          <div class="hidden md:block text-right">
+            <p id="header-user-id" class="text-xs font-extrabold text-amber-300 leading-none">DC-712-DEMO</p>
+            <p id="header-user-name" class="text-[11px] text-teal-100 mt-0.5">Parent & Child</p>
+          </div>
+          <button onclick="logoutSession()" class="px-3 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold transition" title="வெளியேறு (Logout)">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER                                                -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- =================================================================== -->
+    <!-- VIEW A: ID CREATION & LOGIN PORTAL (HOME SCREEN)                    -->
+    <!-- =================================================================== -->
+    <section id="view-portal">
+      <!-- Vision Banner -->
+      <div class="rounded-3xl bg-gradient-to-br from-dc-teal via-[#145D70] to-dc-indigo text-white p-6 sm:p-9 mb-8 shadow-xl relative overflow-hidden">
+        <div class="absolute -right-10 -bottom-10 w-56 h-56 rounded-full bg-dc-amber/20 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 max-w-4xl">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold mb-3">
+            <i class="fa-solid fa-bridge"></i> ட்ரீம் சைல்ட் ஏஐ கற்றல் மையம் • 12 Intelligences & Age-Specific Curriculum
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold leading-snug mb-3 tamil">
+            உங்கள் குடும்பத்திற்கான <span class="text-amber-300">DREAM CHILD ID</span> மூலம் உள்நுழைந்து, வயதுக்கேற்ற வழிகாட்டுதலைப் பெறுங்கள்!
+          </h1>
+          <p class="text-sm sm:text-base text-teal-50 tamil leading-relaxed mb-5">
+            அறிவியல், பொருளாதாரம், ஒழுக்கம், விழுமியங்கள் மற்றும் 12 வகையான அறிவாற்றல் (12 Intelligences) வழியாகப் பெற்றோர்களையும் குழந்தைகளையும் இணைக்கும் தன்னிறைவுக் கல்வித் தளம்.
+          </p>
+          <div class="flex flex-wrap gap-2 text-xs font-semibold">
+            <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15"><i class="fa-solid fa-brain text-amber-300 mr-1.5"></i>0–6 வயது: வயது வாரியான மூளை வளர்ச்சி (0–1 முதல் 6 வயது வரை)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15"><i class="fa-solid fa-lightbulb text-amber-300 mr-1.5"></i>7–12 வயது: 12 அறிவாற்றல் & கதை வழி வாசிப்பு</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15"><i class="fa-solid fa-rocket text-amber-300 mr-1.5"></i>13–19 வயது: 12 அறிவாற்றல் ஆளுமை & எதிர்காலம்</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-Column ID Login & ID Creation Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- CARD A: LOGIN WITH DREAM CHILD ID (5 Cols) -->
+        <div class="lg:col-span-5 card-surface rounded-3xl p-6 sm:p-8">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-11 h-11 rounded-2xl bg-dc-tealLight text-dc-teal flex items-center justify-center text-lg">
+              <i class="fa-solid fa-id-card"></i>
+            </div>
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">Login with Dream Child ID</h2>
+              <p class="text-xs text-slate-500 tamil">உங்கள் ID மூலம் சுய-கற்றல் பக்கத்திற்குள் செல்லுங்கள்</p>
+            </div>
+          </div>
+
+          <form onsubmit="handleIdLogin(event)" class="space-y-4">
+            <div>
+              <label for="login-id-field" class="block text-sm font-bold text-slate-700 mb-1.5 tamil">
+                Dream Child ID உள்ளிடவும்
+              </label>
+              <input
+                type="text"
+                id="login-id-field"
+                placeholder="எ.கா: DC-06-DEMO அல்லது DC-712-DEMO"
+                class="w-full px-4 py-3.5 rounded-2xl border border-slate-300 focus:border-dc-teal focus:ring-2 focus:ring-dc-teal/20 outline-none text-base font-bold uppercase tracking-wider"
+                required
+              />
+            </div>
+            <button type="submit" class="w-full btn-teal text-white font-bold py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2 text-base shadow">
+              <span>உள்நுழைந்து தொடங்கு (Enter Portal)</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+
+          <!-- 1-Click Demo IDs -->
+          <div class="mt-7 pt-6 border-t border-slate-200">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
+              <i class="fa-solid fa-bolt text-dc-amber"></i> உடனடி மாதிரி ID-கள் (1-Click Demo IDs)
+            </p>
+            <div class="space-y-2.5">
+              <button onclick="loginById('DC-06-DEMO')" class="w-full text-left p-3.5 rounded-2xl border border-slate-200 hover:border-dc-teal hover:bg-dc-tealLight/50 transition flex items-center justify-between group">
+                <div>
+                  <span class="text-xs font-extrabold text-dc-teal bg-dc-tealLight px-2 py-0.5 rounded-md">DC-06-DEMO</span>
+                  <p class="text-sm font-bold text-slate-800 mt-1 tamil">0–6 வயது (2 வயது குழந்தை மாதிரி)</p>
+                  <p class="text-xs text-slate-500">விளையாட்டு, கருவிகள், தினசரி பயிற்சி & 6-மாத இலக்கு</p>
+                </div>
+                <i class="fa-solid fa-chevron-right text-slate-400 group-hover:text-dc-teal transition"></i>
+              </button>
+
+              <button onclick="loginById('DC-712-DEMO')" class="w-full text-left p-3.5 rounded-2xl border border-slate-200 hover:border-dc-amber hover:bg-dc-amberLight/50 transition flex items-center justify-between group">
+                <div>
+                  <span class="text-xs font-extrabold text-dc-amber bg-dc-amberLight px-2 py-0.5 rounded-md">DC-712-DEMO</span>
+                  <p class="text-sm font-bold text-slate-800 mt-1 tamil">7–12 வயது: 12 அறிவாற்றல் & வாசிப்பு</p>
+                  <p class="text-xs text-slate-500">12 Intelligences Curriculum + Audio Story Phonics</p>
+                </div>
+                <i class="fa-solid fa-chevron-right text-slate-400 group-hover:text-dc-amber transition"></i>
+              </button>
+
+              <button onclick="loginById('DC-1319-DEMO')" class="w-full text-left p-3.5 rounded-2xl border border-slate-200 hover:border-indigo-600 hover:bg-indigo-50/50 transition flex items-center justify-between group">
+                <div>
+                  <span class="text-xs font-extrabold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-md">DC-1319-DEMO</span>
+                  <p class="text-sm font-bold text-slate-800 mt-1 tamil">13–19 வயது: 12 அறிவாற்றல் & எதிர்காலம்</p>
+                  <p class="text-xs text-slate-500">12 Intelligences Mastery + Teen-Parent Bridge + Budget</p>
+                </div>
+                <i class="fa-solid fa-chevron-right text-slate-400 group-hover:text-indigo-600 transition"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD B: CREATE NEW DREAM CHILD ID (7 Cols) -->
+        <div class="lg:col-span-7 card-surface rounded-3xl p-6 sm:p-8">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-11 h-11 rounded-2xl bg-dc-amberLight text-dc-amber flex items-center justify-center text-lg">
+              <i class="fa-solid fa-user-plus"></i>
+            </div>
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">Create New Dream Child ID</h2>
+              <p class="text-xs text-slate-500 tamil">புதிய குடும்ப ID உருவாக்கி உடனடியாகக் கற்றலைத் தொடங்குங்கள்</p>
+            </div>
+          </div>
+
+          <form onsubmit="handleCreateId(event)" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold text-slate-700 mb-1.5 tamil">பெற்றோர் பெயர் (Parent Name)</label>
+                <input type="text" id="reg-parent" required placeholder="எ.கா: செந்தில் / Kavitha" class="w-full px-4 py-3 rounded-2xl border border-slate-300 focus:border-dc-teal focus:ring-2 focus:ring-dc-teal/20 outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-slate-700 mb-1.5 tamil">குழந்தையின் பெயர் (Child Name)</label>
+                <input type="text" id="reg-child" required placeholder="எ.கா: கவின் / Ananya" class="w-full px-4 py-3 rounded-2xl border border-slate-300 focus:border-dc-teal focus:ring-2 focus:ring-dc-teal/20 outline-none text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold text-slate-700 mb-1.5 tamil">மொபைல் எண் (Mobile Number)</label>
+                <input type="tel" id="reg-mobile" required placeholder="எ.கா: 9876543210" class="w-full px-4 py-3 rounded-2xl border border-slate-300 focus:border-dc-teal focus:ring-2 focus:ring-dc-teal/20 outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-slate-700 mb-1.5 tamil">குழந்தையின் சரியான வயது (Child's Age)</label>
+                <select id="reg-exact-age" class="w-full px-4 py-3 rounded-2xl border border-slate-300 focus:border-dc-teal focus:ring-2 focus:ring-dc-teal/20 outline-none text-sm bg-white tamil">
+                  <option value="0-1">0 – 1 வயது (Infant)</option>
+                  <option value="2" selected>2 வயது (2 Years)</option>
+                  <option value="3">3 வயது (3 Years)</option>
+                  <option value="4">4 வயது (4 Years)</option>
+                  <option value="5">5 வயது (5 Years)</option>
+                  <option value="6">6 வயது (6 Years)</option>
+                  <option value="7-12">7 – 12 வயது (Childhood Stage)</option>
+                  <option value="13-19">13 – 19 வயது (Teenage Stage)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Age Stage Selector -->
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-2 tamil">வயதுப் பிரிவைத் தேர்ந்தெடுக்கவும் (Select Stage):</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="reg-stage" value="0-6" class="peer sr-only" checked />
+                  <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-dc-teal peer-checked:bg-dc-tealLight/60 transition h-full">
+                    <span class="text-[11px] font-extrabold text-dc-teal uppercase">Stage 1</span>
+                    <p class="font-extrabold text-slate-900 text-sm mt-0.5">0–6 Years</p>
+                    <p class="text-xs text-slate-600 mt-1 tamil">வயது வாரியான மூளை வளர்ச்சி & விளையாட்டு</p>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="reg-stage" value="7-12" class="peer sr-only" />
+                  <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-dc-amber peer-checked:bg-dc-amberLight/60 transition h-full">
+                    <span class="text-[11px] font-extrabold text-dc-amber uppercase">Stage 2</span>
+                    <p class="font-extrabold text-slate-900 text-sm mt-0.5">7–12 Years</p>
+                    <p class="text-xs text-slate-600 mt-1 tamil">12 அறிவாற்றல் & கதை வழி வாசிப்பு</p>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="reg-stage" value="13-19" class="peer sr-only" />
+                  <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50/70 transition h-full">
+                    <span class="text-[11px] font-extrabold text-indigo-700 uppercase">Stage 3</span>
+                    <p class="font-extrabold text-slate-900 text-sm mt-0.5">13–19 Years</p>
+                    <p class="text-xs text-slate-600 mt-1 tamil">12 அறிவாற்றல் ஆளுமை & எதிர்காலம்</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full btn-amber text-white font-bold py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2 text-base shadow">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>புதிய ID உருவாக்கி உள்ளே செல் (Generate ID & Login)</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW B: PERSONALIZED AGE-STAGE DASHBOARD (LOGGED IN STATE)          -->
+    <!-- =================================================================== -->
+    <section id="view-dashboard" class="hidden space-y-6">
+      
+      <!-- Top Profile & Progress Summary Bar -->
+      <div class="card-surface rounded-3xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="dash-badge-id" class="px-3 py-1 rounded-full bg-dc-teal text-white text-xs font-extrabold tracking-wider">DC-2026-104</span>
+            <span id="dash-badge-stage" class="px-3 py-1 rounded-full bg-dc-amberLight text-dc-amber text-xs font-bold">7–12 Years</span>
+            <button onclick="copyActiveId()" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition">
+              <i class="fa-regular fa-copy mr-1"></i>Copy ID
+            </button>
+          </div>
+          <h2 id="dash-greeting" class="text-xl sm:text-2xl font-extrabold text-slate-900 tamil">வணக்கம்!</h2>
+          <p id="dash-subtext" class="text-xs sm:text-sm text-slate-600 tamil">உங்கள் குழந்தையின் வயதுக்கு ஏற்ற பிரத்யேக பாடத்திட்டம் மற்றும் செயல்பாடுகள் கீழே உள்ளன.</p>
+        </div>
+
+        <!-- Progress Counters & Stage Switcher -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="px-4 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+            <p class="text-[11px] font-bold text-emerald-700 uppercase">Completed</p>
+            <p id="stat-activities" class="text-lg font-extrabold text-emerald-900">0 Tasks</p>
+          </div>
+          <div class="px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-center">
+            <p class="text-[11px] font-bold text-amber-700 uppercase">Score / Pts</p>
+            <p id="stat-quiz" class="text-lg font-extrabold text-amber-900">0 Pts</p>
+          </div>
+          <!-- Stage Switcher Pills -->
+          <div class="flex items-center gap-1 bg-slate-100 p-1.5 rounded-2xl">
+            <button onclick="switchStage('0-6')" id="stage-pill-0-6" class="px-3 py-2 rounded-xl text-xs font-bold transition">0–6 வயது</button>
+            <button onclick="switchStage('7-12')" id="stage-pill-7-12" class="px-3 py-2 rounded-xl text-xs font-bold transition">7–12 வயது</button>
+            <button onclick="switchStage('13-19')" id="stage-pill-13-19" class="px-3 py-2 rounded-xl text-xs font-bold transition">13–19 வயது</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- STAGE 1 DASHBOARD: 0–6 YEARS (YEAR-BY-YEAR 0-1, 2, 3, 4, 5, 6)    -->
+      <!-- ================================================================= -->
+      <div id="stage-panel-0-6" class="hidden space-y-6">
+        
+        <!-- Year-by-Year Age Selector Strip (0-1, 2, 3, 4, 5, 6 Years) -->
+        <div class="card-surface rounded-3xl p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-dc-teal">Screen-Free Brain Development Blueprint</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 tamil">குழந்தையின் வயதைத் தேர்ந்தெடுக்கவும் (Select Exact Age):</h3>
+            </div>
+            <span class="text-xs font-semibold text-slate-500 tamil"><i class="fa-solid fa-eye-slash text-dc-amber mr-1"></i>குழந்தைக்கு திரை காட்டாமல் பெற்றோர் செயல்படுத்தவும்</span>
+          </div>
+
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5" id="age-06-selector-grid">
+            <!-- Buttons 0-1, 2, 3, 4, 5, 6 injected via JS -->
+          </div>
+        </div>
+
+        <!-- Dynamic Year-Specific Blueprint Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          
+          <!-- Left 7 Cols: Games, Tools & Guided Questions -->
+          <div class="lg:col-span-7 space-y-6">
+            
+            <!-- 1. விளையாட்டுகள் (Games & Brain Activities) -->
+            <div class="card-surface rounded-3xl p-6 border-t-4 border-dc-teal">
+              <div class="flex items-center justify-between mb-3">
+                <h4 id="s1-games-heading" class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2 tamil">
+                  <i class="fa-solid fa-puzzle-piece text-dc-teal"></i> 2 வயது குழந்தையின் மூளை வளர்ச்சி விளையாட்டுகள்
+                </h4>
+                <span id="s1-age-badge" class="px-3 py-1 rounded-full bg-dc-tealLight text-dc-teal text-xs font-extrabold">Age 2</span>
+              </div>
+              <div id="s1-games-list" class="space-y-3">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- 2. கருவிகள் (Tools & Montessori / Home Materials) -->
+            <div class="card-surface rounded-3xl p-6 border-t-4 border-dc-amber">
+              <h4 class="text-base font-extrabold text-slate-900 mb-3 flex items-center gap-2 tamil">
+                <i class="fa-solid fa-toolbox text-dc-amber"></i> தேவையான விளையாட்டு & கற்றல் கருவிகள் (Tools & Materials)
+              </h4>
+              <div id="s1-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- 3. பெற்றோர் கேட்க வேண்டிய கேள்விகள் (Guided Questions to Ask Child) -->
+            <div class="card-surface rounded-3xl p-6 border-t-4 border-indigo-600">
+              <h4 class="text-base font-extrabold text-slate-900 mb-1 flex items-center gap-2 tamil">
+                <i class="fa-solid fa-comments text-indigo-600"></i> குழந்தையிடம் கேட்க வேண்டிய கேள்விகள் (Guided Questions)
+              </h4>
+              <p class="text-xs text-slate-500 mb-3 tamil">பேச்சுத் திறன், சிந்தனை மற்றும் கவனிக்கும் ஆற்றலைத் தூண்ட தினமும் இந்தக் கேள்விகளைக் கேளுங்கள்:</p>
+              <div id="s1-questions-list" class="space-y-2.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right 5 Cols: Daily 15-Min Practice Routine + 1-Month & 6-Month Growth Targets -->
+          <div class="lg:col-span-5 space-y-6">
+            
+            <!-- 4. தினசரி பயிற்சி (Daily 15-Minute Practice Checklist) -->
+            <div class="card-surface rounded-3xl p-6 bg-amber-50/40 border border-amber-200">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="text-base font-extrabold text-slate-900 flex items-center gap-2 tamil">
+                  <i class="fa-solid fa-calendar-check text-dc-amber"></i> தினசரி பயிற்சி (Daily Routine)
+                </h4>
+                <span id="s1-daily-progress-pill" class="px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-900 text-xs font-extrabold">0 / 3 Done</span>
+              </div>
+              <p class="text-xs text-slate-600 mb-4 tamil">இன்று குழந்தையுடன் செய்து முடித்த பயிற்சிகளை டிக் (✓) செய்யுங்கள்:</p>
+
+              <div id="s1-daily-checklist" class="space-y-2.5 mb-4">
+                <!-- Checkboxes populated dynamically -->
+              </div>
+
+              <button onclick="saveDaily06Progress()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow transition">
+                <i class="fa-solid fa-award"></i> இன்றைய பயிற்சியைப் பதிவு செய் (+10 Pts)
+              </button>
+            </div>
+
+            <!-- 5. வளர்ச்சி இலக்குகள் (1-Month & 6-Month Growth Targets) -->
+            <div class="card-surface rounded-3xl p-6">
+              <h4 class="text-base font-extrabold text-slate-900 mb-4 flex items-center gap-2 tamil">
+                <i class="fa-solid fa-bullseye text-emerald-600"></i> வளர்ச்சி இலக்குகள் (Growth Targets)
+              </h4>
+
+              <div class="space-y-4">
+                <!-- 1-Month Target -->
+                <div class="p-4 rounded-2xl bg-teal-50/80 border border-teal-200">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-dc-teal">1-Month Target (1 மாத இலக்கு)</span>
+                    <i class="fa-solid fa-flag-checkered text-dc-teal"></i>
+                  </div>
+                  <p id="s1-target-1m" class="text-xs sm:text-sm text-slate-800 tamil font-medium leading-relaxed"></p>
+                </div>
+
+                <!-- 6-Month Target -->
+                <div class="p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">6-Month Target (6 மாத வளர்ச்சி இலக்கு)</span>
+                    <i class="fa-solid fa-trophy text-indigo-600"></i>
+                  </div>
+                  <p id="s1-target-6m" class="text-xs sm:text-sm text-slate-800 tamil font-medium leading-relaxed"></p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- STAGE 2 DASHBOARD: 7–12 YEARS (12 INTELLIGENCES + STORY PHONICS)  -->
+      <!-- ================================================================= -->
+      <div id="stage-panel-7-12" class="hidden space-y-6">
+        
+        <!-- Sub-Navigation Tabs for Stage 2 -->
+        <div class="card-surface rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span class="text-sm font-extrabold text-slate-800 flex items-center gap-2 tamil">
+            <i class="fa-solid fa-layer-group text-dc-amber"></i> 7–12 வயது கற்றல் பிரிவுகள்:
+          </span>
+          <div class="grid grid-cols-2 gap-2 sm:w-auto w-full">
+            <button onclick="setStage2Tab('intel12')" id="s2-tab-intel12" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+              <i class="fa-solid fa-brain mr-1.5"></i> 12 Intelligences (12 அறிவாற்றல்)
+            </button>
+            <button onclick="setStage2Tab('reading')" id="s2-tab-reading" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+              <i class="fa-solid fa-volume-high mr-1.5"></i> Story Phonics & Quiz
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 2A: 12 INTELLIGENCES CURRICULUM FOR 7–12 YEARS -->
+        <div id="s2-view-intel12" class="space-y-6">
+          <div class="card-surface rounded-3xl p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-dc-amber">DREAM CHILD 12 Intelligences Curriculum</span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 tamil">12 வகையான அறிவாற்றல் பாடத்திட்டம் (7–12 வயது)</h3>
+                <p class="text-xs text-slate-500 tamil">ஏதேனும் ஒரு அறிவாற்றலைத் தேர்ந்தெடுத்தால், அதற்கான செயல்பாடு, தினசரி சவால் மற்றும் பெற்றோர் வழிகாட்டுதல் கீழே திறக்கும்.</p>
+              </div>
+            </div>
+
+            <!-- 12 Intelligences Interactive Grid -->
+            <div id="intel12-grid-7-12" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+              <!-- 12 cards injected dynamically -->
+            </div>
+          </div>
+
+          <!-- Selected Intelligence Detail Panel (7–12) -->
+          <div id="intel12-detail-7-12" class="card-surface rounded-3xl p-6 sm:p-8 border-2 border-dc-teal/25">
+            <!-- Populated dynamically when an intelligence is clicked -->
+          </div>
+        </div>
+
+        <!-- TAB 2B: INTERACTIVE 5-LINE STORY & PHONICS STUDIO + QUIZ -->
+        <div id="s2-view-reading" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          
+          <!-- Left 7 Cols: 5-Sentence Story & Phonics Studio -->
+          <div class="lg:col-span-7 card-surface rounded-3xl p-6 border-2 border-dc-amber/30">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-dc-amberLight text-dc-amber text-xs font-extrabold">
+                <i class="fa-solid fa-volume-high mr-1"></i> Audio Story & Phonics Studio
+              </span>
+              <span id="story-line-counter" class="text-xs font-bold text-slate-500">Sentence 1 of 5</span>
+            </div>
+            <p class="text-xs text-slate-600 mb-4 tamil">முதலில் <strong>Listen Aloud</strong> பொத்தானை அழுத்திக் கேளுங்கள்; பிறகு ஒவ்வொரு வார்த்தையின் ஒலியையும் சேர்த்துப் படியுங்கள்.</p>
+
+            <!-- Visual Scene + Active Sentence Display -->
+            <div class="rounded-2xl bg-gradient-to-b from-sky-50 to-amber-50 border border-amber-200 p-5 text-center mb-4">
+              <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white shadow-sm text-2xl mb-2" id="story-visual-emoji">🐶</div>
+              <p id="story-en-text" class="text-2xl sm:text-3xl font-extrabold text-dc-teal tracking-wide mb-2">
+                Sam has a tan dog.
+              </p>
+              <p id="story-ta-text" class="text-sm font-semibold text-slate-700 tamil mb-4">
+                சாம் என்ற சிறுவனிடம் பழுப்பு நிற நாய் ஒன்று உள்ளது.
+              </p>
+
+              <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <button onclick="speakStorySentence(1.0)" class="px-4 py-2.5 rounded-xl btn-teal text-white text-xs sm:text-sm font-bold flex items-center gap-2">
+                  <i class="fa-solid fa-volume-high"></i> Listen Aloud (சத்தமாகக் கேள்)
+                </button>
+                <button onclick="speakStorySentence(0.6)" class="px-4 py-2.5 rounded-xl bg-white border border-dc-teal text-dc-teal text-xs sm:text-sm font-bold flex items-center gap-2 hover:bg-dc-tealLight transition">
+                  <i class="fa-solid fa-ear-listen"></i> Slow Phonics (மெதுவாக)
+                </button>
+              </div>
+            </div>
+
+            <!-- Word-by-Word Phonics Breakdown -->
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 mb-4">
+              <p class="text-xs font-extrabold text-slate-600 mb-2 tamil">வார்த்தை ஒலிப் பிரிப்பு (Click each word to hear):</p>
+              <div id="phonics-word-buttons" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex items-center justify-between gap-2">
+              <button onclick="navigateStory(-1)" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100 transition">
+                <i class="fa-solid fa-arrow-left mr-1"></i> முந்தைய வரி
+              </button>
+              <button onclick="completeCurrentMilestone('Story Line Read', 10)" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">
+                <i class="fa-solid fa-check mr-1"></i> படித்துவிட்டேன்! (+10 Pts)
+              </button>
+              <button onclick="navigateStory(1)" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100 transition">
+                அடுத்த வரி <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: Comprehension Quiz -->
+          <div class="lg:col-span-5 card-surface rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2 tamil">
+                  <i class="fa-solid fa-circle-question text-dc-teal"></i> கதைப் புரிதல் வினாடி-வினா
+                </h3>
+                <span id="quiz-progress-label" class="text-xs font-bold text-dc-amber">Question 1 / 5</span>
+              </div>
+              <p id="quiz-question-text" class="text-base font-bold text-slate-800 mb-1">1. Who has a tan dog?</p>
+              <p id="quiz-question-ta" class="text-xs text-slate-500 tamil mb-4">(பழுப்பு நிற நாய் யாரிடம் உள்ளது?)</p>
+
+              <div id="quiz-options-grid" class="space-y-2.5 mb-4"></div>
+              <p id="quiz-feedback-msg" class="text-xs font-bold tamil min-h-[24px]"></p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200 text-xs text-slate-700 tamil">
+              <strong>பெற்றோர் குறிப்பு:</strong> குழந்தை விடையைச் சொல்லத் தயங்கினால், இடதுபுறம் உள்ள வாக்கியத்தை மீண்டும் ஒருமுறை ஒலிக்கச் செய்து (Listen Aloud) சேர்ந்து கண்டுபிடியுங்கள்.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- STAGE 3 DASHBOARD: 13–19 YEARS (12 INTELLIGENCES MASTERY & TEEN)  -->
+      <!-- ================================================================= -->
+      <div id="stage-panel-13-19" class="hidden space-y-6">
+        
+        <!-- Sub-Navigation Tabs for Stage 3 -->
+        <div class="card-surface rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span class="text-sm font-extrabold text-slate-800 flex items-center gap-2 tamil">
+            <i class="fa-solid fa-compass text-indigo-600"></i> 13–19 வயது வளர்ச்சிப் பருவப் பிரிவுகள்:
+          </span>
+          <div class="grid grid-cols-3 gap-2 sm:w-auto w-full">
+            <button onclick="setStage3Tab('intel12')" id="s3-btn-intel12" class="px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
+              <i class="fa-solid fa-brain mr-1"></i> 12 Intelligences
+            </button>
+            <button onclick="setStage3Tab('bridge')" id="s3-btn-bridge" class="px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
+              <i class="fa-solid fa-handshake-angle mr-1"></i> Parent-Teen Bridge
+            </button>
+            <button onclick="setStage3Tab('finance')" id="s3-btn-finance" class="px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
+              <i class="fa-solid fa-chart-pie mr-1"></i> Budget & Future
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 3A: 12 INTELLIGENCES TEEN MASTERY GRID -->
+        <div id="s3-view-intel12" class="space-y-6">
+          <div class="card-surface rounded-3xl p-6">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">Teen Mastery & Self-Reliance Curriculum</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 tamil mb-1">13–19 வயது: 12 வகையான அறிவாற்றல் ஆளுமை (12 Intelligences Mastery)</h3>
+            <p class="text-xs text-slate-500 tamil mb-5">ஒவ்வொரு அறிவாற்றலையும் தொட்டு, டீனேஜ் பருவத்திற்கான நிஜ உலக ப்ராஜெக்ட், விழுமியச் சவால் மற்றும் சுயசார்புப் பயிற்சியைப் பாருங்கள்.</p>
+
+            <div id="intel12-grid-13-19" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+              <!-- 12 cards injected dynamically -->
+            </div>
+          </div>
+
+          <div id="intel12-detail-13-19" class="card-surface rounded-3xl p-6 sm:p-8 border-2 border-indigo-200">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- TAB 3B: PARENT-TEEN BRIDGE & PROBLEM SOLVER -->
+        <div id="s3-view-bridge" class="hidden space-y-5">
+          <div class="card-surface rounded-3xl p-6">
+            <h3 class="text-lg font-extrabold text-slate-900 mb-1 tamil">பெற்றோர் – டீனேஜ் உறவுப் பாலம் (Parent-Teen Bridge & Problem Solver)</h3>
+            <p class="text-xs text-slate-500 mb-5 tamil">டீனேஜ் பருவத்தில் ஏற்படும் பொதுவான சவால்களில் <strong>இளைஞர்கள் எப்படிச் சிந்திக்கிறார்கள்</strong> என்பதையும், <strong>பெற்றோர்கள் எப்படி வழிகாட்ட வேண்டும்</strong> என்பதையும் ஒப்பிட்டுப் பாருங்கள்:</p>
+
+            <div id="teen-scenarios-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3C: FINANCIAL & SELF-RELIANCE SIMULATOR -->
+        <div id="s3-view-finance" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 card-surface rounded-3xl p-6 border-2 border-indigo-200">
+            <h3 class="text-base sm:text-lg font-extrabold text-indigo-900 mb-1 flex items-center gap-2 tamil">
+              <i class="fa-solid fa-coins text-indigo-600"></i> பொருளாதார அறிவு & தன்னிறைவு சிமுலேட்டர் (Budget Allocator)
+            </h3>
+            <p class="text-xs text-slate-500 mb-5 tamil">உங்கள் மாதாந்திர பாக்கெட் மணி அல்லது வருமானத்தை <strong>40% தேவைகள், 25% சேமிப்பு, 25% திறன் வளர்ச்சி, 10% அறம்/பகிர்வு</strong> எனப் பிரித்துத் திட்டமிடுங்கள்:</p>
+
+            <div class="mb-5">
+              <label class="block text-xs font-bold text-slate-700 mb-1.5 tamil">மாதாந்திரத் தொகை (Monthly Amount): <span id="budget-display-val" class="text-indigo-700 font-extrabold text-lg">₹2,000</span></label>
+              <input type="range" id="budget-slider" min="500" max="15000" step="500" value="2000" oninput="updateBudgetSimulator()" class="w-full accent-indigo-600 cursor-pointer" />
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center mb-5">
+              <div class="p-3.5 rounded-2xl bg-slate-100">
+                <p class="text-[11px] font-bold text-slate-500">40% தேவைகள்</p>
+                <p id="sim-needs" class="text-base font-extrabold text-slate-900 mt-1">₹800</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                <p class="text-[11px] font-bold text-emerald-700">25% சேமிப்பு</p>
+                <p id="sim-savings" class="text-base font-extrabold text-emerald-800 mt-1">₹500</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+                <p class="text-[11px] font-bold text-dc-amber">25% திறன் வளர்ச்சி</p>
+                <p id="sim-skills" class="text-base font-extrabold text-dc-amber mt-1">₹500</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200">
+                <p class="text-[11px] font-bold text-indigo-700">10% அறம் / உதவி</p>
+                <p id="sim-charity" class="text-base font-extrabold text-indigo-800 mt-1">₹200</p>
+              </div>
+            </div>
+
+            <div id="sim-yearly-note" class="p-4 rounded-2xl bg-indigo-50 text-indigo-950 text-xs sm:text-sm tamil font-medium mb-4"></div>
+
+            <button onclick="completeCurrentMilestone('Teen Budget Plan', 15)" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition">
+              <i class="fa-solid fa-check-circle mr-1.5"></i> என் நிதித் திட்டத்தை உறுதி செய் (+15 Pts)
+            </button>
+          </div>
+
+          <div class="lg:col-span-5 card-surface rounded-3xl p-6 space-y-4">
+            <h4 class="text-base font-extrabold text-slate-900 tamil">தன்னிறைவு வாழ்க்கைக்கான 4 தூண்கள்</h4>
+            <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200 tamil text-xs space-y-1">
+              <p class="font-extrabold text-dc-teal">1. அறிவியல் மனப்பான்மை (Scientific Temper):</p>
+              <p class="text-slate-700">எதையும் குருட்டுத்தனமாக நம்பாமல் "ஏன்? எப்படி?" என்று ஆராய்ந்து உண்மையை அறிதல்.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 tamil text-xs space-y-1">
+              <p class="font-extrabold text-dc-amber">2. பொருளாதாரத் தன்னிறைவு (Economic Self-Reliance):</p>
+              <p class="text-slate-700">வேலை தேடுபவராக மட்டுமல்லாமல், சமூகத்திற்குப் பயனுள்ள மதிப்பை (Value) உருவாக்கி வருமானம் ஈட்டும் திறன்.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 tamil text-xs space-y-1">
+              <p class="font-extrabold text-emerald-800">3. ஒழுக்கம் & விழுமியங்கள் (Ethics & Values):</p>
+              <p class="text-slate-700">நேர்மை, நேர மேலாண்மை, இயற்கையைப் பாதுகாத்தல் மற்றும் சக மனிதர்களை மதித்தல்.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW C: CENTER ADMIN / ALL REGISTERED IDs DASHBOARD                 -->
+    <!-- =================================================================== -->
+    <section id="view-admin" class="hidden space-y-6">
+      <div class="card-surface rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-dc-amberLight text-dc-amber text-xs font-extrabold uppercase">Center Trainer & Admin View</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 tamil">பதிவு செய்யப்பட்ட அனைத்து Dream Child ID-கள்</h2>
+            <p class="text-xs sm:text-sm text-slate-500 tamil">ஒவ்வொரு குடும்பத்தின் ID, குழந்தையின் வயது, முடித்த பயிற்சிகள் மற்றும் முன்னேற்ற சதவீதத்தை இங்கே கண்காணிக்கலாம்.</p>
+          </div>
+          <button onclick="switchTopView('portal')" class="btn-teal text-white px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold self-start sm:self-center">
+            <i class="fa-solid fa-plus mr-1.5"></i> புதிய ID உருவாக்கு
+          </button>
+        </div>
+
+        <!-- Admin Cards List -->
+        <div id="admin-registry-list" class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 tamil">
+      <p><strong>DREAM CHILD AI Learning Center</strong> • 12 Intelligences • அறிவியல் • பொருளாதாரம் • ஒழுக்கம் • குடும்ப உறவு மேம்பாடு</p>
+      <p>Safe Self-Learning Platform for Parents & Students</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- VANILLA JAVASCRIPT APPLICATION LOGIC                                  -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. INITIAL DATABASE & DEMO IDs
+    const INITIAL_IDS = {
+      "DC-06-DEMO": {
+        id: "DC-06-DEMO",
+        parentName: "சுரேஷ் & கவிதா",
+        childName: "நிலா",
+        exactAge: "2",
+        mobile: "9876500001",
+        stage: "0-6",
+        activitiesDone: 3,
+        quizScore: 20
+      },
+      "DC-712-DEMO": {
+        id: "DC-712-DEMO",
+        parentName: "அருண் & மீனா",
+        childName: "கதிர்",
+        exactAge: "7-12",
+        mobile: "9876500002",
+        stage: "7-12",
+        activitiesDone: 4,
+        quizScore: 30
+      },
+      "DC-1319-DEMO": {
+        id: "DC-1319-DEMO",
+        parentName: "ரமேஷ் & சுமதி",
+        childName: "ஹரிணி",
+        exactAge: "13-19",
+        mobile: "9876500003",
+        stage: "13-19",
+        activitiesDone: 5,
+        quizScore: 45
+      }
+    };
+
+    let db = JSON.parse(localStorage.getItem("dc_platform_db_v3")) || INITIAL_IDS;
+    let activeUser = null;
+    let activeStage = "0-6";
+    let selected06Age = "2"; // Default sub-age for 0-6 stage
+
+    function persistDb() {
+      localStorage.setItem("dc_platform_db_v3", JSON.stringify(db));
+    }
+
+    function notify(msg, type = "info") {
+      const box = document.getElementById("toast-box");
+      const el = document.createElement("div");
+      const bg = type === "success" ? "bg-emerald-600" : type === "error" ? "bg-rose-600" : "bg-dc-teal";
+      el.className = `${bg} text-white px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 pointer-events-auto tamil`;
+      el.innerHTML = `<span>${msg}</span><button onclick="this.parentElement.remove()" class="opacity-80 hover:opacity-100"><i class="fa-solid fa-xmark"></i></button>`;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3800);
+    }
+
+    // 2. YEAR-BY-YEAR DATA FOR STAGE 1 (0–6 YEARS: 0-1, 2, 3, 4, 5, 6)
+    const AGE_06_CURRICULUM = {
+      "0-1": {
+        label: "0–1 வயது",
+        enLabel: "Age 0–1 Yr",
+        title: "0–1 வயது: புலன் உணர்வு & தாய்-தந்தை பிணைப்பு (Sensory & Bonding)",
+        games: [
+          { name: "ஒலி தேடும் விளையாட்டு (Sound Tracking)", desc: "மென்மையான கிலுகிலுப்பை அல்லது மணியை இடது மற்றும் வலது புறம் அசைத்து, குழந்தை தலையைத் திருப்பிப் பார்க்க ஊக்குவியுங்கள்." },
+          { name: "கண்ணாமூச்சி சிரிப்பு (Peek-a-Boo)", desc: "கைகளால் முகத்தை மூடித் திறந்து 'எங்கே பாப்பா?' என்று புன்னகையுடன் கேளுங்கள். இது நினைவாற்றலையும் மகிழ்ச்சியையும் வளர்க்கும்." }
+        ],
+        tools: [
+          { icon: "fa-bell", name: "மென்மையான ஒலி எழுப்பும் கிலுகிலுப்பை (Soft Rattle)" },
+          { icon: "fa-palette", name: "அதிக கான்ட்ராஸ்ட் கருப்பு-வெள்ளை / சிவப்பு அட்டைகள்" },
+          { icon: "fa-mitten", name: "பல்வேறு மென்மை கொண்ட துணிகள் (Sensory Cloths)" },
+          { icon: "fa-book-open", name: "துணி அல்லது தடித்த அட்டைப் படப் புத்தகங்கள் (Board Books)" }
+        ],
+        questions: [
+          "\"அம்மா எங்கே இருக்கேன்? அப்பா எங்கே?\" (கண்களைப் பார்த்துப் புன்னகையுடன் கேளுங்கள்)",
+          "\"இந்தப் பூனை எப்படி கத்தும்? மியாவ்...\" (ஒலிகளை எழுப்பிக் காட்டி குழந்தையின் பதிலைக் கவனியுங்கள்)",
+          "\"உன் கை எங்கே? கால் எங்கே?\" (மென்மையாகத் தொட்டுப் பெயர் சொல்லுங்கள்)"
+        ],
+        dailyTasks: [
+          "காலை 5 நிமிடம்: குழந்தையின் கண்களைப் பார்த்துப் பாட்டுப் பாடுதல் & பேசுதல்",
+          "மாலை 5 நிமிடம்: வயிற்றில் படுக்க வைத்து (Tummy Time) வண்ணப் பொருட்களை எட்ட வைத்தல்",
+          "இரவு 5 நிமிடம்: மென்மையான மசாஜ் மற்றும் தாலாட்டுப் பாடல்"
+        ],
+        target1M: "ஒலி வரும் திசையைத் திரும்பிப் பார்த்தல், பெற்றோரின் முகத்தைப் பார்த்துப் புன்னகைத்தல் மற்றும் பொருட்களைக் கைகளால் பற்ற முயற்சித்தல்.",
+        target6M: "அம்மா/அப்பா குரலை அடையாளம் காணுதல், சத்தமாகச் சிரித்தல், பொருட்களை ஒரு கையிலிருந்து மறு கைக்கு மாற்றுதல் மற்றும் மழலை ஒலிகள் (Babbling) எழுப்புதல்."
+      },
+      "2": {
+        label: "2 வயது",
+        enLabel: "Age 2 Yrs",
+        title: "2 வயது: மொழி வளர்ச்சி, வண்ணம் & வடிவம் பிரித்தல் (Language & Sorting)",
+        games: [
+          { name: "வண்ணம் & வடிவம் பிரித்தல் (Color & Shape Sorting)", desc: "சிவப்பு, மஞ்சள், நீல நிறப் பந்துகள் அல்லது பிளாக்குகளை ஒன்றாகக் கலந்து வைத்து, ஒரே நிறத்தைத் தனித்தனி கிண்ணத்தில் போடச் சொல்லுங்கள்." },
+          { name: "பொம்மை தேநீர் விருந்து (Pretend Tea Party)", desc: "சிறிய கப் மற்றும் ஸ்பூன் வைத்து அம்மாவிற்கும் பொம்மைக்கும் தேநீர் கொடுப்பது போல நடித்து விளையாடுங்கள். இது கற்பனை மற்றும் பகிரும் குணத்தை வளர்க்கும்." },
+          { name: "தண்ணீர் & தானிய உணர்வு விளையாட்டு (Sensory Scoop Play)", desc: "ஒரு அகன்ற பாத்திரத்தில் பெரிய கொண்டைக்கடலை அல்லது தண்ணீர் வைத்து, சிறிய கரண்டியால் இன்னொரு கிண்ணத்தில் மாற்றச் சொல்லுங்கள்." }
+        ],
+        tools: [
+          { icon: "fa-cubes", name: "பெரிய மரப் பிளாக்குகள் (Wooden Building Blocks)" },
+          { icon: "fa-shapes", name: "வண்ணம் பிரிக்கும் கிண்ணங்கள் (Sorting Bowls & Balls)" },
+          { icon: "fa-images", name: "விலங்குகள் & பழங்கள் பட அட்டைகள் (Picture Flashcards)" },
+          { icon: "fa-paintbrush", name: "தடித்த மெழுகு வண்ணங்கள் (Jumbo Crayons & Paper)" }
+        ],
+        questions: [
+          "\"இது என்ன நிறம்? சிவப்புப் பந்தை எடுத்து அம்மாகிட்ட கொடு பார்க்கலாம்!\"",
+          "\"உன் மூக்கு எங்கே? காது எங்கே?\" (உடல் உறுப்புகளைத் தொட்டுச் சொல்ல வையுங்கள்)",
+          "\"படத்தில் இருக்கும் யானை பெருசா, எலி பெருசா?\""
+        ],
+        dailyTasks: [
+          "5 நிமிடம்: படப் புத்தகத்தில் 5 புதிய பொருட்களின் பெயர்களைத் தெளிவாகச் சொல்லிக் கொடுத்தல்",
+          "5 நிமிடம்: 4–5 பிளாக்குகளை ஒன்றன் மேல் ஒன்றாக அடுக்கி கோபுரம் கட்டுதல்",
+          "5 நிமிடம்: விளையாடிய பொம்மைகளைக் குழந்தையுடன் சேர்ந்து கூடையில் எடுத்து வைத்தல்"
+        ],
+        target1M: "குறைந்தது 15–20 புதிய வார்த்தைகளைப் புரிந்துகொண்டு சொல்வது, 2 அடிப்படை நிறங்களை (சிவப்பு, மஞ்சள்) அடையாளம் காண்பது மற்றும் சிறிய கட்டளைகளைப் பின்பற்றுவது.",
+        target6M: "2–3 வார்த்தைகள் கொண்ட சிறிய வாக்கியங்களில் ('அம்மா தண்ணி தா') பேசுவது, வடிவங்களைச் சரியாகப் பொருத்துவது மற்றும் தன் பொம்மைகளைத் தானே எடுத்து வைக்கும் பழக்கம் பெறுவது."
+      },
+      "3": {
+        label: "3 வயது",
+        enLabel: "Age 3 Yrs",
+        title: "3 வயது: கற்பனைக் கதை, சமநிலை & உணர்வுகள் (Imagination & Balance)",
+        games: [
+          { name: "கைப்பாவை கதை சொல்லல் (Puppet Storytelling)", desc: "கையில் ஒரு சாக்ஸ் அல்லது பொம்மையை மாட்டிக்கொண்டு குட்டி நாய்/முயல் பேசுவது போலக் கதை சொல்லி, குழந்தையையும் பேச வையுங்கள்." },
+          { name: "நேர்க்கோட்டில் நடக்கும் சமநிலை விளையாட்டு (Balancing Walk)", desc: "தரையில் ஒரு நீளமான கயிறு அல்லது டேப் ஒட்டி, அதன் மேல் கீழே விழாமல் மெதுவாக நடக்கச் சொல்லுங்கள்." },
+          { name: "உணர்வு முகங்கள் (Emotion Faces Game)", desc: "சிரிப்பு, கோபம், ஆச்சரியம், சோகம் ஆகிய முகபாவனைகளைச் செய்து காட்டி, 'இப்போது அப்பா முகத்தில் என்ன உணர்வு இருக்கு?' என்று கேளுங்கள்." }
+        ],
+        tools: [
+          { icon: "fa-hand-sparkles", name: "கைப்பாவை பொம்மைகள் (Hand Puppets)" },
+          { icon: "fa-puzzle-piece", name: "4 முதல் 6 துண்டுகள் கொண்ட புதிர் பலகை (Jigsaw Puzzles)" },
+          { icon: "fa-circle-dot", name: "பெரிய மணிகள் & நூல் கோர்க்கும் கருவி (Beads & String)" },
+          { icon: "fa-fill-drip", name: "களிமண் மாவு (Non-Toxic Playdough / Clay)" }
+        ],
+        questions: [
+          "\"இன்று நீ விளையாடியதில் உனக்கு எது ரொம்பப் பிடிச்சிருந்தது? ஏன்?\"",
+          "\"இந்தக் கதையில் முயல் அடுத்து என்ன செய்யும்னு நீ நினைக்கிற?\"",
+          "\"உன் நண்பன் அழுதால் நீ என்ன செய்வாய்?\""
+        ],
+        dailyTasks: [
+          "5 நிமிடம்: களிமண்ணில் (Clay) உருண்டை, பாம்பு, கிண்ணம் போன்ற வடிவங்கள் செய்தல்",
+          "5 நிமிடம்: 1 முதல் 5 வரை பொருட்களை விரலால் தொட்டு எண்ணுதல் (Counting)",
+          "5 நிமிடம்: இரவு தூங்கும் முன் அன்று நடந்த நல்ல விஷயங்களைப் பகிர்ந்து பேசுதல்"
+        ],
+        target1M: "1 முதல் 5 வரை பொருட்களைச் சரியாக எண்ணுவது, முழு வாக்கியங்களில் தன் தேவைகளைச் சொல்வது மற்றும் மற்ற குழந்தைகளுடன் இணைந்து விளையாடத் தொடங்குவது.",
+        target6M: "சிறிய கதைகளைத் தன் சொந்த வார்த்தைகளில் திரும்பச் சொல்வது, 6-துண்டு புதிர்களைத் தானே இணைப்பது, கை கழுவுதல்/உடை அணிவதில் சுயசார்பு பெறுவது."
+      },
+      "4": {
+        label: "4 வயது",
+        enLabel: "Age 4 Yrs",
+        title: "4 வயது: ஒலி அறிவு (Phonics), கற்பனை & கேள்வி கேட்கும் திறன்",
+        games: [
+          { name: "முதல் எழுத்து ஒலி வேட்டை (First Sound Hunt)", desc: "'ப' அல்லது '/b/' ஒலியில் தொடங்கும் பொருட்களை (பந்து, பை, Ball, Book) வீட்டிற்குள் தேடிக் கண்டுபிடித்து வரச் சொல்லுங்கள்." },
+          { name: "என்ன காணாமல் போனது? (Memory Tray Game)", desc: "ஒரு தட்டில் 5 பொருட்களை வைத்துக் காட்டி, குழந்தையைக் கண்களை மூடச் சொல்லி ஒன்றை மறைத்துவிடுங்கள். எது காணாமல் போனது என்று கண்டுபிடிக்கச் சொல்லுங்கள்." }
+        ],
+        tools: [
+          { icon: "fa-font", name: "தொட்டு உணரும் எழுத்து அட்டைகள் (Sandpaper / Magnetic Letters)" },
+          { icon: "fa-scissors", name: "குழந்தைகளுக்கான பாதுகாப்பான கத்தரிக்கோல் & வண்ணக் காகிதம்" },
+          { icon: "fa-dice", name: "எண் புள்ளிகள் கொண்ட தாயக்கட்டை (Number Dice)" },
+          { icon: "fa-magnifying-glass", name: "இயற்கையைப் பார்க்கும் பூதக்கண்ணாடி (Magnifying Glass)" }
+        ],
+        questions: [
+          "\"மழை எங்கிருந்து வருதுன்னு நீ நினைக்கிற?\"",
+          "\"இந்த இரண்டு படங்களில் என்ன வித்தியாசம் இருக்கு?\"",
+          "\"உனக்கு ஒரு மந்திரக் கோல் கிடைச்சா நீ என்ன நல்ல விஷயம் செய்வ?\""
+        ],
+        dailyTasks: [
+          "5 நிமிடம்: தினமும் 1 தமிழ் மற்றும் 1 ஆங்கில எழுத்தின் ஒலியை (Sound) பொருளுடன் பழகுதல்",
+          "5 நிமிடம்: நினைவாற்றல் விளையாட்டு (3–4 பொருட்களை வரிசைப்படி நினைவு கூறுதல்)",
+          "5 நிமிடம்: சாப்பிட்ட தட்டை எடுத்து வைப்பது & செடிகளுக்குத் தண்ணீர் ஊற்றுவது"
+        ],
+        target1M: "5–8 எழுத்துகளின் ஒலிகளை அடையாளம் காண்பது, 1 முதல் 10 வரை எண்ணுவது மற்றும் தன் கற்பனையில் படம் வரைந்து விளக்குவது.",
+        target6M: "20+ எழுத்து ஒலிகளை அறிவது, எளிய விதிகளுடன் கூடிய குழு விளையாட்டுகளில் பங்கேற்பது மற்றும் 'ஏன், எப்படி?' எனக் காரணங்களைக் கேட்டுப் புரிந்துகொள்வது."
+      },
+      "5": {
+        label: "5 வயது",
+        enLabel: "Age 5 Yrs",
+        title: "5 வயது: அடிப்படை வாசிப்பு, எண் தர்க்கம் & ஒழுக்க விழுமியங்கள்",
+        games: [
+          { name: "கடைக்காரர் விளையாட்டு (Mini Shop Math)", desc: "வீட்டுப் பொருட்களுக்கு ₹1, ₹2, ₹5 விலை அட்டை வைத்து, நாணயங்களைக் கொடுத்து வாங்கி-விற்கும் விளையாட்டு நடத்துங்கள்." },
+          { name: "வார்த்தைச் சங்கிலி (Word Chain Game)", desc: "அம்மா 'மரம்' சொன்னால், கடைசி எழுத்தான 'ம்' அல்லது அடுத்த பொருளின் பெயரைக் குழந்தை சொல்ல வேண்டும்." }
+        ],
+        tools: [
+          { icon: "fa-coins", name: "எண்ணும் நாணயங்கள் & எண் அட்டைகள் (Counting Coins & Cards)" },
+          { icon: "fa-book", name: "பெரிய எழுத்துகள் கொண்ட எளிய கதைப் புத்தகங்கள்" },
+          { icon: "fa-clock", name: "நேரம் காட்டும் பொம்மைக் கடிகாரம் (Learning Clock)" },
+          { icon: "fa-seedling", name: "சிறிய தொட்டி & விதைகள் (Plant Growing Kit)" }
+        ],
+        questions: [
+          "\"உன்னிடம் 5 மிட்டாய் இருக்கு, அதில் 2 உன் தம்பிக்குக் கொடுத்தால் மீதி எத்தனை இருக்கும்?\"",
+          "\"இன்று நீ யாருக்காவது உதவி செய்தாயா?\"",
+          "\"ஒரு செடி வளர என்னென்ன தேவை?\""
+        ],
+        dailyTasks: [
+          "5 நிமிடம்: 2–3 எழுத்து எளிய வார்த்தைகளை இணைத்து வாசித்தல்",
+          "5 நிமிடம்: எளிய கூட்டல்/கழித்தல் விளையாட்டு (விரல்கள் அல்லது மணிகள் மூலம்)",
+          "5 நிமிடம்: தன் புத்தகப் பை மற்றும் உடைகளைத் தானே அடுக்கி வைத்தல்"
+        ],
+        target1M: "எளிய 2–3 எழுத்து வார்த்தைகளைச் சேர்த்துப் படிப்பது, 1–20 வரை எண்ணுவது மற்றும் தினசரி நேர அட்டவணையைப் பின்பற்றுவது.",
+        target6M: "சிறிய வாக்கியங்களைப் புரிந்து படிப்பது, அடிப்படைக் கூட்டல்/கழித்தல் செய்வது, பணத்தின் மதிப்பை உணர்வது மற்றும் பொறுப்புணர்வுடன் நடந்துகொள்வது."
+      },
+      "6": {
+        label: "6 வயது",
+        enLabel: "Age 6 Yrs",
+        title: "6 வயது: பள்ளித் தயார்நிலை, அறிவியல் ஆர்வம் & சுயசிந்தனை",
+        games: [
+          { name: "மிதக்குமா? மூழ்குமா? அறிவியல் சோதனை (Sink or Float)", desc: "ஒரு பாத்திரத்தில் தண்ணீர் நிரப்பி இலை, கல், பிளாஸ்டிக் மூடி, சாவி ஆகியவற்றைப் போட்டு எது மிதக்கும், எது மூழ்கும் என யூகிக்கச் சொல்லுங்கள்." },
+          { name: "புதையல் வரைபடம் (Home Treasure Map)", desc: "வீட்டின் அறைகளை எளிய வரைபடமாக வரைந்து, அதில் ஒரு பொம்மையை மறைத்து வைத்துக் கண்டுபிடிக்கச் சொல்லுங்கள்." }
+        ],
+        tools: [
+          { icon: "fa-globe", name: "உலக உருண்டை / வரைபடம் (Globe & Kids Atlas)" },
+          { icon: "fa-ruler-combined", name: "அளவுகோல், வடிவவியல் கட்டைகள் (Tangram & Ruler)" },
+          { icon: "fa-pen-nib", name: "தினசரி படக் குறிப்பேடு (Picture Journal Notebook)" },
+          { icon: "fa-chess-board", name: "அடிப்படை பலகை விளையாட்டுகள் (Ludo / Checkers)" }
+        ],
+        questions: [
+          "\"இந்தப் பொருள் ஏன் தண்ணீரில் மிதக்குது, கல் ஏன் மூழ்குதுன்னு நினைக்கிற?\"",
+          "\"நாளை பள்ளிக்குப் போக இன்று இரவே என்னென்ன தயார் செய்யணும்?\"",
+          "\"ஒரு பிரச்சனை வந்தா கோபப்படாமல் எப்படித் தீர்க்கலாம்?\""
+        ],
+        dailyTasks: [
+          "5 நிமிடம்: ஒரு குட்டிக் கதையைச் சத்தமாகப் படித்து அதன் கருத்தைச் சொல்லுதல்",
+          "5 நிமிடம்: இன்று கற்றுக்கொண்ட ஒரு புதிய விஷயத்தை வரைபடமாக வரைதல்",
+          "5 நிமிடம்: குடும்பத்தினருடன் அமர்ந்து அன்றைய அனுபவங்களைப் பகிர்தல்"
+        ],
+        target1M: "சிறிய பத்திகளைத் தயக்கமின்றி வாசிப்பது, காரண-காரியங்களை (Cause & Effect) அறிவியல் பூர்வமாக யோசிப்பது.",
+        target6M: "7–12 வயது கற்றல் நிலைக்கு முழுமையாகத் தயாராவது, சுயமாகத் தன் வேலைகளைத் திட்டமிடுவது மற்றும் பல்துறை அறிவாற்றலில் ஆர்வத்தை வெளிப்படுத்துவது."
+      }
+    };
+
+    // 3. 12 INTELLIGENCES CURRICULUM DATA (FOR BOTH 7–12 AND 13–19 STAGES)
+    const TWELVE_INTELLIGENCES = [
+      {
+        id: "linguistic",
+        num: "01",
+        icon: "fa-book-open-reader",
+        en: "Linguistic Intelligence",
+        ta: "மொழி & தொடர்பு அறிவு",
+        color: "teal",
+        stage712: {
+          activity: "தினமும் ஒரு புதிய தமிழ் மற்றும் ஆங்கில வார்த்தையைக் கற்று, அதை வைத்து இரண்டு சொந்த வாக்கியங்களை உருவாக்கிச் சத்தமாகப் பேசுதல்.",
+          challenge: "5-வரி கதையைப் பார்த்துப் படித்துவிட்டு, புத்தகத்தைப் பார்க்காமல் உன் சொந்த வார்த்தைகளில் குடும்பத்தினருக்குக் கதை சொல்!",
+          parentTip: "குழந்தை பேசும்போது இடைமறித்துத் திருத்தாமல், அவர்கள் முழுமையாகப் பேசி முடித்த பிறகு அன்பாக ஊக்குவியுங்கள்."
+        },
+        stage1319: {
+          activity: "ஒரு சமூகப் பிரச்சனை அல்லது அறிவியல் தலைப்பில் 3 நிமிடத் தெளிவான உரை (Public Speaking) தயார் செய்து பேசுதல் & கட்டுரை எழுதுதல்.",
+          challenge: "உன் கருத்தைத் தெளிவாகவும் மரியாதையாகவும் மற்றவர்களுக்குப் புரியவைக்கும் விவாதப் பயிற்சியில் (Structured Debate) ஈடுபடு.",
+          valueNote: "வார்த்தைகளுக்குப் பெரிய சக்தி உண்டு; உண்மையையும் நம்பிக்கையையும் விதைக்கும் மொழியைப் பயன்படுத்துங்கள்."
+        }
+      },
+      {
+        id: "logical",
+        num: "02",
+        icon: "fa-calculator",
+        en: "Logical-Mathematical",
+        ta: "கணித & தர்க்க அறிவு",
+        color: "indigo",
+        stage712: {
+          activity: "எண் தொடர்கள் (Number Patterns), சுடோகு (Mini Sudoku) மற்றும் அன்றாட மளிகைக் கணக்குகளை மனக்கணக்காகப் போடுதல்.",
+          challenge: "வீட்டில் உள்ள பொருட்களின் அளவு, எடை மற்றும் விலையை ஒப்பிட்டு எது சிக்கனமானது என்று கண்டுபிடி!",
+          parentTip: "கணிதத்தை மனப்பாடமாக இல்லாமல், சமையலறை அளவுகள் மற்றும் விளையாட்டுகள் வழியாகக் கற்றுக்கொடுங்கள்."
+        },
+        stage1319: {
+          activity: "தரவுகளைப் பகுப்பாய்வு செய்தல் (Data Analysis), கோடிங் தர்க்கம் (Algorithmic Thinking) மற்றும் நிஜ வாழ்க்கைப் புதிர்களுக்குத் தீர்வு காணுதல்.",
+          challenge: "உன் ஒரு வார நேரச் செலவை (Study, Sleep, Screen, Play) சதவீதமாகக் கணக்கிட்டு மேம்படுத்தும் திட்டத்தை உருவாக்கு.",
+          valueNote: "எந்த முடிவையும் உணர்ச்சிவசப்படாமல், காரண-காரிய தர்க்கத்துடன் (Root-Cause Analysis) ஆராய்ந்து எடுங்கள்."
+        }
+      },
+      {
+        id: "spatial",
+        num: "03",
+        icon: "fa-compass-drafting",
+        en: "Spatial-Visual",
+        ta: "காட்சி & வடிவமைப்பு அறிவு",
+        color: "amber",
+        stage712: {
+          activity: "ஓரிகமி (காகித மடிப்புக் கலை), டாங்கிராம் வடிவங்கள் மற்றும் மன வரைபடங்கள் (Mind Maps) வரைந்து பாடங்களைப் புரிந்துகொள்ளுதல்.",
+          challenge: "உன் கனவு வீடு அல்லது எதிர்காலப் பள்ளியின் வரைபடத்தை வண்ணங்களுடன் வடிவமைத்துக் காட்டு!",
+          parentTip: "குழந்தையின் ஓவியங்களைச் சுவரில் ஒட்டிப் பாராட்டுங்கள்; இது அவர்களின் காட்சி கற்பனையைப் பன்மடங்கு வளர்க்கும்."
+        },
+        stage1319: {
+          activity: "3D வடிவமைப்பு, UI/UX சிந்தனை, போஸ்டர் உருவாக்கம் மற்றும் சிக்கலான கருத்துக்களை விளக்கப்படங்களாக (Infographics) மாற்றுதல்.",
+          challenge: "நம் சுற்றுப்புறத்தில் உள்ள ஒரு பிரச்சனைக்கான புதிய கருவியை (Prototype Sketch) வரைபடமாக வடிவமை.",
+          valueNote: "ஒரு பொருளைப் பார்க்கும் விதத்தை மாற்றினால், புதிய தீர்வுகளை உருவாக்கும் படைப்பாளியாக மாறலாம்."
+        }
+      },
+      {
+        id: "bodily",
+        num: "04",
+        icon: "fa-person-running",
+        en: "Bodily-Kinesthetic",
+        ta: "உடல் & இயக்க அறிவு",
+        color: "emerald",
+        stage712: {
+          activity: "தினமும் 30 நிமிடம் ஓடியாடி விளையாடுதல், யோகாசனம், களிமண் சிற்பம் செய்தல் மற்றும் கைவேலைப் பொருட்கள் உருவாக்குதல்.",
+          challenge: "சூரிய நமஸ்காரம் அல்லது சமநிலை உடற்பயிற்சிகளைத் தொடர்ந்து 7 நாட்கள் செய்து பார்!",
+          parentTip: "உடல் உழைப்பும் விளையாட்டும் மூளைக்கு ரத்த ஓட்டத்தை அதிகரித்துப் படிப்புத் திறனை மேம்படுத்தும்."
+        },
+        stage1319: {
+          activity: "விளையாட்டுத் திறன் மேம்பாடு, தற்காப்புக் கலை, மின்னணு/மரவேலை கைத்திறன் (Hands-on Maker Skills) மற்றும் உடல் ஆரோக்கியப் பராமரிப்பு.",
+          challenge: "வீட்டில் பழுதான ஒரு சிறிய பொருளைப் பாதுகாப்பாகச் சரிசெய்யும் (DIY Repair) திறனைக் கற்றுக்கொள்.",
+          valueNote: "உடல் ஆரோக்கியமும் கைத்தொழில் திறனும் ஒரு மனிதனை எப்போதும் சுயசார்புடன் வாழ வைக்கும்."
+        }
+      },
+      {
+        id: "musical",
+        num: "05",
+        icon: "fa-music",
+        en: "Musical-Rhythmic",
+        ta: "இசை & தாள அறிவு",
+        color: "rose",
+        stage712: {
+          activity: "வாய்ப்பாடு மற்றும் ஆங்கிலப் பாடல்களைத் தாளத்துடன் பாடுதல், இயற்கை ஒலிகளைக் கவனித்தல் மற்றும் எளிய இசைக்கருவி பழகுதல்.",
+          challenge: "நீ கற்ற ஒரு அறிவியல் உண்மையைப் பாட்டாக அல்லது ரைம்ஸாக (Rhyme) மாற்றிப் பாடிக்காட்டு!",
+          parentTip: "இசை மனதை அமைதிப்படுத்தி நினைவாற்றலை (Auditory Memory) வலுப்படுத்தும் சிறந்த கருவி."
+        },
+        stage1319: {
+          activity: "இசை அமைப்பு, ஆடியோ எடிட்டிங், ஒருமுகப்படுத்தும் இசை (Focus Soundscapes) மற்றும் உணர்வுகளை இசை வழியாகச் சமநிலைப்படுத்துதல்.",
+          challenge: "மன அழுத்தம் குறைய 10 நிமிட நாதப் பயிற்சி அல்லது இசைக் கருவிப் பயிற்சியை தினசரி வழக்கமாக்கு.",
+          valueNote: "ஒழுங்கான தாளமும் இசையும் வாழ்க்கையின் குழப்பங்களை நீக்கி மன அமைதியைத் தரும்."
+        }
+      },
+      {
+        id: "interpersonal",
+        num: "06",
+        icon: "fa-people-group",
+        en: "Interpersonal Intelligence",
+        ta: "சமூக & உறவு மேம்பாட்டு அறிவு",
+        color: "teal",
+        stage712: {
+          activity: "நண்பர்களுடன் குழுவாகச் சேர்ந்து ஒரு ப்ராஜெக்ட் செய்தல், மற்றவர்கள் பேசுவதைக் கவனமாகக் கேட்டல் மற்றும் உதவி செய்தல்.",
+          challenge: "இன்று உன் வகுப்பில் அல்லது தெருவில் உள்ள ஒரு நண்பனுக்குப் பாடத்தில் அல்லது விளையாட்டில் உதவி செய்!",
+          parentTip: "குடும்பத்தில் அனைவரும் ஒன்றாக அமர்ந்து பேசும் நேரம் சமூக உறவுத் திறனுக்கு அடித்தளமாகும்."
+        },
+        stage1319: {
+          activity: "தலைமைத்துவப் பண்பு (Leadership), மோதல்களை அமைதியாகத் தீர்த்தல் (Conflict Resolution) மற்றும் பெற்றோருடன் வெளிப்படையான உரையாடல்.",
+          challenge: "ஒரு குழுவை வழிநடத்தி சமூக சேவை அல்லது சுற்றுச்சூழல் விழிப்புணர்வு நிகழ்வைத் திட்டமிடு.",
+          valueNote: "மனிதர்களைப் புரிந்துகொண்டு அன்போடும் மரியாதையோடும் பழகுவதே உண்மையான தலைமைத்துவம்."
+        }
+      },
+      {
+        id: "intrapersonal",
+        num: "07",
+        icon: "fa-user-check",
+        en: "Intrapersonal Intelligence",
+        ta: "சுய-அறிவு & உணர்வு மேலாண்மை",
+        color: "indigo",
+        stage712: {
+          activity: "தினமும் இரவு 'இன்று நான் செய்த 3 நல்ல செயல்கள் எவை?' என்று சிந்தித்து நாட்குறிப்பில் எழுதுதல்.",
+          challenge: "கோபம் வரும்போது 5 வரை எண்ணி ஆழமாக மூச்சு விட்டு அமைதியாகும் பயிற்சியைச் செய்!",
+          parentTip: "குழந்தையின் உணர்வுகளை மதியுங்கள்; 'உனக்கு ஏன் கோபம் வந்தது?' என்று அன்பாகக் கேட்டுப் புரிய வையுங்கள்."
+        },
+        stage1319: {
+          activity: "சுய-பகுப்பாய்வு (SWOT Analysis), இலக்கு நிர்ணயம், உணர்ச்சி நுண்ணறிவு (Emotional Intelligence) மற்றும் தியானப் பயிற்சி.",
+          challenge: "உன் பலம், பலவீனம் மற்றும் அடுத்த 1 ஆண்டு இலக்குகளைத் தெளிவாக எழுதி வாரந்தோறும் சுய-மதிப்பீடு செய்.",
+          valueNote: "தன்னைத்தானே அறிந்தவனே உலகை வெல்ல முடியும்; சுயகட்டுப்பாடே சுதந்திரத்தின் அடிப்படை."
+        }
+      },
+      {
+        id: "naturalistic",
+        num: "08",
+        icon: "fa-leaf",
+        en: "Naturalistic Intelligence",
+        ta: "இயற்கை & சுற்றுச்சூழல் அறிவு",
+        color: "emerald",
+        stage712: {
+          activity: "வீட்டுத் தோட்டத்தில் செடி வளர்த்தல், பறவைகள் மற்றும் பூச்சிகளைக் கவனித்தல், தண்ணீர் மற்றும் மின்சாரத்தைச் சேமித்தல்.",
+          challenge: "ஒரு விதையை நட்டு 15 நாட்கள் அதன் வளர்ச்சியைக் கவனித்துப் படமாக வரைந்து பார்!",
+          parentTip: "வார இறுதியில் குழந்தைகளைப் பூங்கா அல்லது வயல்வெளிக்கு அழைத்துச் சென்று இயற்கையை நேசிக்கக் கற்றுக்கொடுங்கள்."
+        },
+        stage1319: {
+          activity: "நிலையான வாழ்க்கை முறை (Sustainability), கழிவு மேலாண்மை, இயற்கை விவசாய அறிவியல் மற்றும் பசுமைத் தொழில்நுட்பம்.",
+          challenge: "உன் வீட்டில் பிளாஸ்டிக் பயன்பாட்டைக் குறைத்து மக்கும் குப்பை உரமாக்கும் (Composting) முறையை உருவாக்கு.",
+          valueNote: "இயற்கையைப் பாதுகாப்பது நம் கடமை மட்டுமல்ல; அதுவே மனித குலத்தின் எதிர்காலம்."
+        }
+      },
+      {
+        id: "moral",
+        num: "09",
+        icon: "fa-scale-balanced",
+        en: "Existential & Moral Values",
+        ta: "ஒழுக்கம் & விழுமிய அறிவு",
+        color: "amber",
+        stage712: {
+          activity: "நேர்மை, நன்றி உணர்வு, பெரியோர்களை மதித்தல் மற்றும் பொதுச் சொத்துக்களைப் பாதுகாத்தல் போன்ற நற்பண்புகளை நடைமுறைப்படுத்துதல்.",
+          challenge: "யாரும் பார்க்காத நேரத்திலும் உண்மையாகவும் நேர்மையாகவும் நடந்துகொள்ளும் 'Integrity Challenge' எடு!",
+          parentTip: "குழந்தைகள் நாம் சொல்வதை விட நாம் செய்வதையே பின்பற்றுவார்கள்; பெற்றோரே விழுமியங்களின் முன்மாதிரி."
+        },
+        stage1319: {
+          activity: "வாழ்க்கை நோக்கம், அறநெறி முடிவெடுத்தல் (Ethical Decision Making), சமூக நீதி மற்றும் மனிதநேயப் பார்வை.",
+          challenge: "ஒரு கடினமான சூழ்நிலையில் குறுக்குவழியைத் தவிர்த்து, நேர்மையான பாதையைத் தேர்ந்தெடுக்கும் உறுதிமொழி எடு.",
+          valueNote: "அறிவு எவ்வளவு உயர்ந்தாலும், ஒழுக்கமும் விழுமியமும் இல்லையெனில் அது சமுதாயத்திற்குப் பயன்படாது."
+        }
+      },
+      {
+        id: "financial",
+        num: "10",
+        icon: "fa-piggy-bank",
+        en: "Financial & Economic",
+        ta: "பொருளாதார & நிதி அறிவு",
+        color: "teal",
+        stage712: {
+          activity: "உண்டியல் சேமிப்பு, தேவை (Need) மற்றும் ஆசை (Want) வேறுபாடு அறிதல், பொருட்களை வீணாக்காமல் பயன்படுத்துதல்.",
+          challenge: "ஒரு வாரம் உன் பாக்கெட் மணியில் 30% சேமித்து, பயனுள்ள ஒரு புத்தகம் வாங்கத் திட்டமிடு!",
+          parentTip: "கடைக்குச் செல்லும்போது பட்ஜெட் போட்டுப் பொருட்கள் வாங்குவதைக் குழந்தைக்கு நேரடியாகக் காட்டுங்கள்."
+        },
+        stage1319: {
+          activity: "பட்ஜெட் திட்டமிடல், சேமிப்பு vs முதலீடு, மதிப்பு உருவாக்கம் (Value Creation) மற்றும் தொழில்முனைவோர் சிந்தனை (Entrepreneurship).",
+          challenge: "உன் திறமையைப் பயன்படுத்தி சமுதாயத்திற்குப் பயனுள்ள ஒரு சிறிய சேவை அல்லது பொருளை உருவாக்கும் திட்டம் தீட்டு.",
+          valueNote: "பணத்திற்கு அடிமையாகாமல், பொருளாதார அறிவுடன் தன்னிறைவு பெற்ற வாழ்க்கையை உருவாக்குங்கள்."
+        }
+      },
+      {
+        id: "creative",
+        num: "11",
+        icon: "fa-wand-magic-sparkles",
+        en: "Creative & Innovation",
+        ta: "படைப்பாற்றல் & புதுமை அறிவு",
+        color: "rose",
+        stage712: {
+          activity: "பழைய அட்டைப்பெட்டி, பாட்டில்களைக் கொண்டு புதிய பொம்மைகள் செய்தல், புதிய கதை முடிவுகளை யோசித்தல்.",
+          challenge: "ஒரு சாதாரண பேப்பர் கப்பை வைத்து 5 வித்தியாசமான புதிய பொருட்களை உருவாக்கிக் காட்டு!",
+          parentTip: "குழந்தையின் வித்தியாசமான யோசனைகளைக் கேலி செய்யாமல், 'இன்னும் என்ன செய்யலாம்?' என்று ஊக்குவியுங்கள்."
+        },
+        stage1319: {
+          activity: "வடிவமைப்புச் சிந்தனை (Design Thinking), புதிய கண்டுபிடிப்புகள் (Innovation) மற்றும் கலை-அறிவியல் இணைப்பு.",
+          challenge: "மாணவர்கள் அல்லது பெற்றோர்கள் சந்திக்கும் ஒரு அன்றாடச் சிரமத்திற்குப் புதிய தீர்வை வடிவமை.",
+          valueNote: "பழைய பாதையில் நடப்பதை விட, புதிய பாதையை உருவாக்கும் துணிச்சலே புதுமை."
+        }
+      },
+      {
+        id: "digitalai",
+        num: "12",
+        icon: "fa-microchip",
+        en: "Digital & AI Literacy",
+        ta: "ஏஐ & தொழில்நுட்ப அறிவு",
+        color: "indigo",
+        stage712: {
+          activity: "பெற்றோர் துணையுடன் DREAM CHILD AI தளத்தில் கதை, அறிவியல் மற்றும் புதிர்களைப் பாதுகாப்பாகக் கற்றல்.",
+          challenge: "தொழில்நுட்பத்தை விளையாட்டிற்கு மட்டும் பயன்படுத்தாமல், ஒரு புதிய அறிவியல் உண்மையைக் கற்கப் பயன்படுத்து!",
+          parentTip: "13 வயதிற்கு உட்பட்ட குழந்தைகள் AI மற்றும் இணையத்தை எப்போதும் பெற்றோர் கண்காணிப்புடனேயே பயன்படுத்த வேண்டும்."
+        },
+        stage1319: {
+          activity: "AI கருவிகளை ஆக்கப்பூர்வமாகப் பயன்படுத்துதல் (Prompt Engineering), டிஜிட்டல் பாதுகாப்பு (Cyber Safety) மற்றும் AI ப்ராஜெக்ட் உருவாக்கம்.",
+          challenge: "AI உதவியுடன் உன் படிப்பு, அறிவியல் ஆராய்ச்சி அல்லது சமூகப் பிரச்சனைத் தீர்விற்கான ஒரு மினி ப்ராஜெக்ட் உருவாக்கு.",
+          valueNote: "தொழில்நுட்பத்திற்கு அடிமையாகாமல், AI-ஐ ஒரு அறிவுக் கருவியாக இயக்கும் எஜமானனாக இருங்கள்."
+        }
+      }
+    ];
+
+    let selectedIntelId712 = "linguistic";
+    let selectedIntelId1319 = "linguistic";
+
+    // 4. TOP VIEW NAVIGATION & LOGIN LOGIC
+    function switchTopView(viewName) {
+      const portal = document.getElementById("view-portal");
+      const dash = document.getElementById("view-dashboard");
+      const admin = document.getElementById("view-admin");
+      const btnPortal = document.getElementById("nav-btn-portal");
+      const btnAdmin = document.getElementById("nav-btn-admin");
+
+      portal.classList.add("hidden");
+      dash.classList.add("hidden");
+      admin.classList.add("hidden");
+
+      btnPortal.className = "px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition";
+      btnAdmin.className = "px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition";
+
+      if (viewName === "admin") {
+        renderAdminRegistry();
+        admin.classList.remove("hidden");
+        btnAdmin.className = "px-3.5 py-2 rounded-xl bg-white text-dc-teal text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition";
+      } else {
+        if (activeUser) {
+          dash.classList.remove("hidden");
+        } else {
+          portal.classList.remove("hidden");
+        }
+        btnPortal.className = "px-3.5 py-2 rounded-xl bg-white text-dc-teal text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition";
+      }
+    }
+
+    function goHomeView() {
+      switchTopView("portal");
+    }
+
+    function handleCreateId(e) {
+      e.preventDefault();
+      const parentName = document.getElementById("reg-parent").value.trim();
+      const childName = document.getElementById("reg-child").value.trim();
+      const mobile = document.getElementById("reg-mobile").value.trim();
+      const exactAge = document.getElementById("reg-exact-age").value;
+      let stage = document.querySelector('input[name="reg-stage"]:checked').value;
+
+      // Align stage if exact age falls into 0-6, 7-12, or 13-19
+      if (["0-1", "2", "3", "4", "5", "6"].includes(exactAge)) {
+        stage = "0-6";
+      } else if (exactAge === "7-12") {
+        stage = "7-12";
+      } else if (exactAge === "13-19") {
+        stage = "13-19";
+      }
+
+      const num = Math.floor(100 + Math.random() * 900);
+      const newId = `DC-2026-${num}`;
+
+      db[newId] = {
+        id: newId,
+        parentName,
+        childName,
+        exactAge,
+        mobile,
+        stage,
+        activitiesDone: 0,
+        quizScore: 0
+      };
+      persistDb();
+      notify(`புதிய Dream Child ID (${newId}) உருவாக்கப்பட்டது!`, "success");
+      loginById(newId);
+    }
+
+    function handleIdLogin(e) {
+      e.preventDefault();
+      const idVal = document.getElementById("login-id-field").value.trim().toUpperCase();
+      loginById(idVal);
+    }
+
+    function loginById(id) {
+      const record = db[id];
+      if (!record) {
+        notify("இந்த ID காணப்படவில்லை. சரியான ID உள்ளிடவும் அல்லது புதிய ID உருவாக்கவும்.", "error");
+        return;
+      }
+
+      activeUser = record;
+      activeStage = record.stage;
+      if (["0-1", "2", "3", "4", "5", "6"].includes(record.exactAge)) {
+        selected06Age = record.exactAge;
+      } else {
+        selected06Age = "2";
+      }
+
+      document.getElementById("active-user-pill").classList.remove("hidden");
+      document.getElementById("active-user-pill").classList.add("flex");
+      document.getElementById("header-user-id").textContent = record.id;
+      document.getElementById("header-user-name").textContent = `${record.parentName} • ${record.childName}`;
+
+      switchTopView("portal");
+      renderUserDashboard();
+      notify(`நல்வரவு ${record.parentName}! (${record.id})`, "success");
+    }
+
+    function logoutSession() {
+      activeUser = null;
+      window.speechSynthesis.cancel();
+      document.getElementById("active-user-pill").classList.add("hidden");
+      document.getElementById("active-user-pill").classList.remove("flex");
+      switchTopView("portal");
+      notify("பாதுகாப்பாக வெளியேறிவிட்டீர்கள்.", "info");
+    }
+
+    function copyActiveId() {
+      if (!activeUser) return;
+      const tmp = document.createElement("input");
+      tmp.value = activeUser.id;
+      document.body.appendChild(tmp);
+      tmp.select();
+      document.execCommand("copy");
+      document.body.removeChild(tmp);
+      notify(`ID (${activeUser.id}) நகலெடுக்கப்பட்டது!`, "info");
+    }
+
+    // 5. DASHBOARD RENDERING & STAGE SWITCHING
+    function switchStage(stage) {
+      activeStage = stage;
+      renderUserDashboard();
+    }
+
+    function renderUserDashboard() {
+      if (!activeUser) return;
+
+      document.getElementById("dash-badge-id").textContent = activeUser.id;
+      const stageNames = {
+        "0-6": "Stage 1: 0–6 Years (வயது வாரியான மூளை வளர்ச்சி)",
+        "7-12": "Stage 2: 7–12 Years (12 அறிவாற்றல் & கதை வழி வாசிப்பு)",
+        "13-19": "Stage 3: 13–19 Years (12 அறிவாற்றல் ஆளுமை & எதிர்காலம்)"
+      };
+      document.getElementById("dash-badge-stage").textContent = stageNames[activeStage];
+      document.getElementById("dash-greeting").textContent = `வணக்கம் ${activeUser.parentName} & ${activeUser.childName}!`;
+      document.getElementById("stat-activities").textContent = `${activeUser.activitiesDone || 0} Tasks`;
+      document.getElementById("stat-quiz").textContent = `${activeUser.quizScore || 0} Pts`;
+
+      ["0-6", "7-12", "13-19"].forEach(st => {
+        const pill = document.getElementById(`stage-pill-${st}`);
+        const panel = document.getElementById(`stage-panel-${st}`);
+        if (st === activeStage) {
+          pill.className = "px-3 py-2 rounded-xl text-xs font-extrabold bg-dc-teal text-white shadow-sm transition";
+          panel.classList.remove("hidden");
+        } else {
+          pill.className = "px-3 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-white transition";
+          panel.classList.add("hidden");
+        }
+      });
+
+      if (activeStage === "0-6") {
+        renderStage06YearSelector();
+        renderStage06Blueprint();
+      } else if (activeStage === "7-12") {
+        setStage2Tab("intel12");
+        render12IntelligencesGrid("7-12");
+        render12IntelligenceDetail("7-12", selectedIntelId712);
+        renderStoryStudio();
+        renderComprehensionQuiz();
+      } else if (activeStage === "13-19") {
+        setStage3Tab("intel12");
+        render12IntelligencesGrid("13-19");
+        render12IntelligenceDetail("13-19", selectedIntelId1319);
+        renderTeenScenarios();
+        updateBudgetSimulator();
+      }
+    }
+
+    function completeCurrentMilestone(label, pts = 10) {
+      if (!activeUser) return;
+      activeUser.activitiesDone = (activeUser.activitiesDone || 0) + 1;
+      activeUser.quizScore = (activeUser.quizScore || 0) + pts;
+      db[activeUser.id] = activeUser;
+      persistDb();
+      document.getElementById("stat-activities").textContent = `${activeUser.activitiesDone} Tasks`;
+      document.getElementById("stat-quiz").textContent = `${activeUser.quizScore} Pts`;
+      notify(`சபாஷ்! "${label}" பதிவு செய்யப்பட்டது (+${pts} Pts).`, "success");
+    }
+
+    // 6. STAGE 1 (0–6 YEARS) YEAR-BY-YEAR RENDERER
+    function renderStage06YearSelector() {
+      const ages = ["0-1", "2", "3", "4", "5", "6"];
+      const grid = document.getElementById("age-06-selector-grid");
+      grid.innerHTML = "";
+      ages.forEach(ageKey => {
+        const data = AGE_06_CURRICULUM[ageKey];
+        const isSelected = ageKey === selected06Age;
+        const btn = document.createElement("button");
+        btn.className = isSelected
+          ? "p-3 rounded-2xl bg-dc-teal text-white font-extrabold text-center shadow-md transition"
+          : "p-3 rounded-2xl bg-slate-100 hover:bg-dc-tealLight text-slate-700 font-bold text-center transition";
+        btn.onclick = () => {
+          selected06Age = ageKey;
+          renderStage06YearSelector();
+          renderStage06Blueprint();
+        };
+        btn.innerHTML = `
+          <span class="block text-xs sm:text-sm tamil">${data.label}</span>
+          <span class="block text-[10px] opacity-80">${data.enLabel}</span>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderStage06Blueprint() {
+      const data = AGE_06_CURRICULUM[selected06Age];
+      document.getElementById("s1-games-heading").innerHTML = `<i class="fa-solid fa-puzzle-piece text-dc-teal"></i> ${data.title}`;
+      document.getElementById("s1-age-badge").textContent = `${data.label} (${data.enLabel})`;
+
+      // 1. Games
+      const gamesBox = document.getElementById("s1-games-list");
+      gamesBox.innerHTML = "";
+      data.games.forEach((g, idx) => {
+        gamesBox.innerHTML += `
+          <div class="p-4 rounded-2xl bg-teal-50/60 border border-teal-200/80">
+            <p class="text-sm font-extrabold text-dc-teal tamil">${idx + 1}. ${g.name}</p>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1 tamil leading-relaxed">${g.desc}</p>
+          </div>
+        `;
+      });
+
+      // 2. Tools
+      const toolsBox = document.getElementById("s1-tools-grid");
+      toolsBox.innerHTML = "";
+      data.tools.forEach(t => {
+        toolsBox.innerHTML += `
+          <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200 flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-white text-dc-amber flex items-center justify-center shrink-0 shadow-xs">
+              <i class="fa-solid ${t.icon} text-xs"></i>
+            </div>
+            <span class="text-xs font-bold text-slate-800 tamil">${t.name}</span>
+          </div>
+        `;
+      });
+
+      // 3. Guided Questions
+      const qBox = document.getElementById("s1-questions-list");
+      qBox.innerHTML = "";
+      data.questions.forEach(q => {
+        qBox.innerHTML += `
+          <div class="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-200/80 text-xs sm:text-sm font-semibold text-indigo-950 tamil flex items-start gap-2">
+            <i class="fa-solid fa-quote-left text-indigo-500 mt-1"></i>
+            <span>${q}</span>
+          </div>
+        `;
+      });
+
+      // 4. Daily Checklist
+      const checkBox = document.getElementById("s1-daily-checklist");
+      checkBox.innerHTML = "";
+      data.dailyTasks.forEach((task, i) => {
+        checkBox.innerHTML += `
+          <label class="flex items-start gap-3 p-3 rounded-2xl bg-white border border-amber-200/90 cursor-pointer hover:bg-amber-50/50 transition">
+            <input type="checkbox" onchange="update06DailyCounter()" class="s1-daily-cb mt-1 w-4 h-4 accent-emerald-600 rounded" />
+            <span class="text-xs font-semibold text-slate-800 tamil leading-relaxed">${task}</span>
+          </label>
+        `;
+      });
+      update06DailyCounter();
+
+      // 5. 1-Month & 6-Month Targets
+      document.getElementById("s1-target-1m").textContent = data.target1M;
+      document.getElementById("s1-target-6m").textContent = data.target6M;
+    }
+
+    function update06DailyCounter() {
+      const all = document.querySelectorAll(".s1-daily-cb");
+      const checked = document.querySelectorAll(".s1-daily-cb:checked");
+      document.getElementById("s1-daily-progress-pill").textContent = `${checked.length} / ${all.length} Done`;
+    }
+
+    function saveDaily06Progress() {
+      const checked = document.querySelectorAll(".s1-daily-cb:checked").length;
+      if (checked === 0) {
+        notify("குறைந்தது ஒரு தினசரிப் பயிற்சியையாவது டிக் (✓) செய்யுங்கள்!", "error");
+        return;
+      }
+      completeCurrentMilestone(`${AGE_06_CURRICULUM[selected06Age].label} Daily Practice`, checked * 5);
+    }
+
+    // 7. 12 INTELLIGENCES RENDERER (SHARED ENGINE FOR 7–12 AND 13–19)
+    function render12IntelligencesGrid(stageKey) {
+      const gridId = stageKey === "7-12" ? "intel12-grid-7-12" : "intel12-grid-13-19";
+      const activeIntelId = stageKey === "7-12" ? selectedIntelId712 : selectedIntelId1319;
+      const grid = document.getElementById(gridId);
+      grid.innerHTML = "";
+
+      TWELVE_INTELLIGENCES.forEach(item => {
+        const isSelected = item.id === activeIntelId;
+        const btn = document.createElement("button");
+        btn.className = isSelected
+          ? "p-3.5 rounded-2xl bg-dc-teal text-white text-left shadow-md transition flex flex-col justify-between"
+          : "p-3.5 rounded-2xl bg-slate-50 hover:bg-dc-tealLight/60 border border-slate-200 text-slate-800 text-left transition flex flex-col justify-between";
+        btn.onclick = () => {
+          if (stageKey === "7-12") {
+            selectedIntelId712 = item.id;
+          } else {
+            selectedIntelId1319 = item.id;
+          }
+          render12IntelligencesGrid(stageKey);
+          render12IntelligenceDetail(stageKey, item.id);
+        };
+        btn.innerHTML = `
+          <div class="flex items-center justify-between w-full mb-2">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md ${isSelected ? 'bg-white/20 text-amber-200' : 'bg-dc-tealLight text-dc-teal'}">#${item.num}</span>
+            <i class="fa-solid ${item.icon} ${isSelected ? 'text-amber-300' : 'text-dc-amber'}"></i>
+          </div>
+          <div>
+            <p class="text-xs font-extrabold tamil leading-snug">${item.ta}</p>
+            <p class="text-[10px] ${isSelected ? 'text-teal-100' : 'text-slate-500'} mt-0.5">${item.en}</p>
+          </div>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function render12IntelligenceDetail(stageKey, intelId) {
+      const item = TWELVE_INTELLIGENCES.find(x => x.id === intelId) || TWELVE_INTELLIGENCES[0];
+      const boxId = stageKey === "7-12" ? "intel12-detail-7-12" : "intel12-detail-13-19";
+      const box = document.getElementById(boxId);
+
+      if (stageKey === "7-12") {
+        const d = item.stage712;
+        box.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 mb-5">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-dc-amberLight text-dc-amber flex items-center justify-center text-xl">
+                <i class="fa-solid ${item.icon}"></i>
+              </div>
+              <div>
+                <span class="text-xs font-extrabold text-dc-teal uppercase">Intelligence #${item.num} • ${item.en}</span>
+                <h4 class="text-lg sm:text-xl font-extrabold text-slate-900 tamil">${item.ta} (7–12 வயதுப் பயிற்சி)</h4>
+              </div>
+            </div>
+            <button onclick="completeCurrentMilestone('${item.ta} (7-12)', 10)" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0">
+              <i class="fa-solid fa-check-circle mr-1"></i> பயிற்சி முடிந்தது (+10 Pts)
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200">
+              <span class="text-xs font-extrabold text-dc-teal block mb-1.5"><i class="fa-solid fa-play-circle mr-1"></i> நடைமுறைப் பயிற்சி (Activity)</span>
+              <p class="text-xs sm:text-sm text-slate-800 tamil leading-relaxed">${d.activity}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+              <span class="text-xs font-extrabold text-dc-amber block mb-1.5"><i class="fa-solid fa-trophy mr-1"></i> இன்றைய சவால் (Daily Challenge)</span>
+              <p class="text-xs sm:text-sm text-slate-800 tamil leading-relaxed">${d.challenge}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+              <span class="text-xs font-extrabold text-indigo-700 block mb-1.5"><i class="fa-solid fa-user-shield mr-1"></i> பெற்றோர் வழிகாட்டுதல் (Parent Tip)</span>
+              <p class="text-xs sm:text-sm text-slate-800 tamil leading-relaxed">${d.parentTip}</p>
+            </div>
+          </div>
+        `;
+      } else {
+        const d = item.stage1319;
+        box.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 mb-5">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl">
+                <i class="fa-solid ${item.icon}"></i>
+              </div>
+              <div>
+                <span class="text-xs font-extrabold text-indigo-600 uppercase">Teen Mastery #${item.num} • ${item.en}</span>
+                <h4 class="text-lg sm:text-xl font-extrabold text-slate-900 tamil">${item.ta} (13–19 வயது ஆளுமை)</h4>
+              </div>
+            </div>
+            <button onclick="completeCurrentMilestone('${item.ta} (13-19)', 15)" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0">
+              <i class="fa-solid fa-check-circle mr-1"></i> சவாலை ஏற்றுக்கொண்டேன் (+15 Pts)
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+              <span class="text-xs font-extrabold text-indigo-800 block mb-1.5"><i class="fa-solid fa-rocket mr-1"></i> நிஜ உலகப் பயிற்சி (Real-World Skill)</span>
+              <p class="text-xs sm:text-sm text-slate-800 tamil leading-relaxed">${d.activity}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+              <span class="text-xs font-extrabold text-dc-amber block mb-1.5"><i class="fa-solid fa-bolt mr-1"></i> சுயசார்புச் சவால் (Action Challenge)</span>
+              <p class="text-xs sm:text-sm text-slate-800 tamil leading-relaxed">${d.challenge}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+              <span class="text-xs font-extrabold text-emerald-800 block mb-1.5"><i class="fa-solid fa-gem mr-1"></i> வாழ்க்கை விழுமியம் (Core Value)</span>
+              <p class="text-xs sm:text-sm text-slate-800 tamil leading-relaxed">${d.valueNote}</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // 8. STAGE 2 SUB-TABS & AUDIO STORY PHONICS STUDIO
+    function setStage2Tab(tab) {
+      const vIntel = document.getElementById("s2-view-intel12");
+      const vRead = document.getElementById("s2-view-reading");
+      const bIntel = document.getElementById("s2-tab-intel12");
+      const bRead = document.getElementById("s2-tab-reading");
+
+      if (tab === "intel12") {
+        vIntel.classList.remove("hidden");
+        vRead.classList.add("hidden");
+        bIntel.className = "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-dc-teal text-white shadow-sm transition";
+        bRead.className = "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition";
+      } else {
+        vRead.classList.remove("hidden");
+        vIntel.classList.add("hidden");
+        bRead.className = "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-dc-amber text-white shadow-sm transition";
+        bIntel.className = "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition";
+      }
+    }
+
+    const STORY_DATA = [
+      {
+        emoji: "🐶",
+        en: "Sam has a tan dog.",
+        ta: "சாம் என்ற சிறுவனிடம் பழுப்பு நிற நாய் ஒன்று உள்ளது.",
+        phonics: [
+          { w: "Sam", p: "/s/ - /a/ - /m/" },
+          { w: "has", p: "/h/ - /a/ - /s/" },
+          { w: "tan", p: "/t/ - /a/ - /n/" },
+          { w: "dog", p: "/d/ - /o/ - /g/" }
+        ]
+      },
+      {
+        emoji: "🐕💨",
+        en: "The dog can run fast.",
+        ta: "அந்த நாயால் வேகமாக ஓட முடியும்.",
+        phonics: [
+          { w: "dog", p: "/d/ - /o/ - /g/" },
+          { w: "can", p: "/c/ - /a/ - /n/" },
+          { w: "run", p: "/r/ - /u/ - /n/" },
+          { w: "fast", p: "/f/ - /a/ - /s/ - /t/" }
+        ]
+      },
+      {
+        emoji: "🏡",
+        en: "Sam and the dog go to the barn.",
+        ta: "சாமும் நாயும் கொட்டகைக்குச் (barn) செல்கிறார்கள்.",
+        phonics: [
+          { w: "Sam", p: "/s/ - /a/ - /m/" },
+          { w: "and", p: "/a/ - /n/ - /d/" },
+          { w: "go", p: "/g/ - /o/" },
+          { w: "barn", p: "/b/ - /ar/ - /n/" }
+        ]
+      },
+      {
+        emoji: "☀️",
+        en: "The sun is up high.",
+        ta: "சூரியன் வானத்தில் உயரே இருக்கிறது.",
+        phonics: [
+          { w: "sun", p: "/s/ - /u/ - /n/" },
+          { w: "is", p: "/i/ - /s/" },
+          { w: "up", p: "/u/ - /p/" },
+          { w: "high", p: "/h/ - /igh/" }
+        ]
+      },
+      {
+        emoji: "⚽🌞",
+        en: "They play in the sun.",
+        ta: "அவர்கள் வெயிலில் மகிழ்ச்சியாக விளையாடுகிறார்கள்.",
+        phonics: [
+          { w: "They", p: "/th/ - /ey/" },
+          { w: "play", p: "/p/ - /l/ - /ay/" },
+          { w: "in", p: "/i/ - /n/" },
+          { w: "sun", p: "/s/ - /u/ - /n/" }
+        ]
+      }
+    ];
+    let storyIdx = 0;
+
+    function renderStoryStudio() {
+      const item = STORY_DATA[storyIdx];
+      document.getElementById("story-line-counter").textContent = `Sentence ${storyIdx + 1} of ${STORY_DATA.length}`;
+      document.getElementById("story-visual-emoji").textContent = item.emoji;
+      document.getElementById("story-en-text").textContent = item.en;
+      document.getElementById("story-ta-text").textContent = item.ta;
+
+      const box = document.getElementById("phonics-word-buttons");
+      box.innerHTML = "";
+      item.phonics.forEach(pw => {
+        const btn = document.createElement("button");
+        btn.className = "px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-dc-amber text-xs font-bold text-slate-800 flex items-center gap-1.5 shadow-xs transition";
+        btn.onclick = () => speakEnglish(pw.w, 0.8);
+        btn.innerHTML = `<i class="fa-solid fa-volume-low text-dc-amber"></i> <span>${pw.w}</span> <span class="text-[10px] font-medium text-slate-400">${pw.p}</span>`;
+        box.appendChild(btn);
+      });
+    }
+
+    function navigateStory(step) {
+      storyIdx = (storyIdx + step + STORY_DATA.length) % STORY_DATA.length;
+      renderStoryStudio();
+    }
+
+    function speakStorySentence(rate) {
+      speakEnglish(STORY_DATA[storyIdx].en, rate);
+    }
+
+    function speakEnglish(text, rate = 0.95) {
+      if (!("speechSynthesis" in window)) {
+        notify("உங்கள் பிரவுசரில் குரல் வசதி ஆதரிக்கப்படவில்லை.", "error");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
+    // Comprehension Quiz for Stage 2
+    const QUIZ_DATA = [
+      { q: "1. Who has a tan dog?", ta: "(பழுப்பு நிற நாய் யாரிடம் உள்ளது?)", options: ["Sam", "Tom", "Cat"], answer: "Sam" },
+      { q: "2. What can the dog do?", ta: "(அந்த நாயால் என்ன செய்ய முடியும்?)", options: ["Run fast", "Fly high", "Swim"], answer: "Run fast" },
+      { q: "3. Where do Sam and the dog go?", ta: "(சாமும் நாயும் எங்கே செல்கிறார்கள்?)", options: ["To the school", "To the barn", "To the shop"], answer: "To the barn" },
+      { q: "4. Where is the sun?", ta: "(சூரியன் எங்கே இருக்கிறது?)", options: ["Up high", "In the box", "Under the tree"], answer: "Up high" },
+      { q: "5. What do they do in the sun?", ta: "(அவர்கள் வெயிலில் என்ன செய்கிறார்கள்?)", options: ["Sleep", "Play", "Cry"], answer: "Play" }
+    ];
+    let quizIdx = 0;
+
+    function renderComprehensionQuiz() {
+      const item = QUIZ_DATA[quizIdx];
+      document.getElementById("quiz-progress-label").textContent = `Question ${quizIdx + 1} / ${QUIZ_DATA.length}`;
+      document.getElementById("quiz-question-text").textContent = item.q;
+      document.getElementById("quiz-question-ta").textContent = item.ta;
+      document.getElementById("quiz-feedback-msg").textContent = "";
+
+      const grid = document.getElementById("quiz-options-grid");
+      grid.innerHTML = "";
+      item.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "w-full text-left py-2.5 px-4 rounded-xl border border-slate-300 hover:border-dc-teal hover:bg-dc-tealLight/50 text-sm font-bold text-slate-800 transition";
+        btn.textContent = opt;
+        btn.onclick = () => checkQuizAnswer(opt);
+        grid.appendChild(btn);
+      });
+    }
+
+    function checkQuizAnswer(selected) {
+      const item = QUIZ_DATA[quizIdx];
+      const fb = document.getElementById("quiz-feedback-msg");
+      if (selected === item.answer) {
+        fb.className = "text-xs font-bold text-emerald-700 tamil";
+        fb.textContent = `சரியான பதில்! "${item.answer}" (+10 Points)`;
+        speakEnglish("Great job! " + item.answer, 1.0);
+        if (activeUser) {
+          activeUser.quizScore = (activeUser.quizScore || 0) + 10;
+          db[activeUser.id] = activeUser;
+          persistDb();
+          document.getElementById("stat-quiz").textContent = `${activeUser.quizScore} Pts`;
+        }
+        setTimeout(() => {
+          quizIdx = (quizIdx + 1) % QUIZ_DATA.length;
+          renderComprehensionQuiz();
+        }, 1200);
+      } else {
+        fb.className = "text-xs font-bold text-rose-600 tamil";
+        fb.textContent = "மீண்டும் கதையைப் பார்த்துச் சரியான பதிலைத் தேர்ந்தெடுங்கள்!";
+      }
+    }
+
+    // 9. STAGE 3 (13–19 YEARS) TABS, TEEN BRIDGE & BUDGET SIMULATOR
+    function setStage3Tab(tab) {
+      const views = {
+        intel12: document.getElementById("s3-view-intel12"),
+        bridge: document.getElementById("s3-view-bridge"),
+        finance: document.getElementById("s3-view-finance")
+      };
+      const btns = {
+        intel12: document.getElementById("s3-btn-intel12"),
+        bridge: document.getElementById("s3-btn-bridge"),
+        finance: document.getElementById("s3-btn-finance")
+      };
+
+      Object.keys(views).forEach(k => {
+        if (k === tab) {
+          views[k].classList.remove("hidden");
+          btns[k].className = "px-3.5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition";
+        } else {
+          views[k].classList.add("hidden");
+          btns[k].className = "px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition";
+        }
+      });
+    }
+
+    const TEEN_SCENARIOS = [
+      {
+        title: "1. அதிகப்படியான மொபைல் / சமூக வலைதளப் பயன்பாடு",
+        teenMind: "நண்பர்களுடன் தொடர்பில் இருக்கவும், மன அழுத்தத்தைக் குறைக்கவும் மொபைல் பார்க்கிறேன்; பெற்றோர் எப்போதும் திட்டுகிறார்கள்.",
+        parentGuide: "மொபைலைப் பிடுங்குவதற்குப் பதிலாக, இரவு 9 மணிக்கு மேல் குடும்பத்தில் அனைவரும் மொபைலை ஒதுக்கி வைத்துவிட்டு உரையாடும் 'Family Digital Detox' நேரத்தை உருவாக்குங்கள்."
+      },
+      {
+        title: "2. தேர்வு பயம் & எதிர்காலத் தொழில் குழப்பம்",
+        teenMind: "மதிப்பெண் குறைந்தால் என் எதிர்காலமே முடிந்துவிடுமோ என்ற பயமும் குழப்பமும் அதிகமாக உள்ளது.",
+        parentGuide: "மதிப்பெண்களை மற்றவர்களுடன் ஒப்பிடாமல், பிள்ளையின் 12 அறிவாற்றல்களில் எது சிறப்பாக உள்ளது என்பதைக் கண்டறிந்து திறன் வளர்ச்சிக்குத் துணை நில்லுங்கள்."
+      },
+      {
+        title: "3. நண்பர்களின் அழுத்தம் (Peer Pressure)",
+        teenMind: "என் நண்பர்கள் செய்வதை நான் செய்யாவிட்டால் என்னைக் குழுவிலிருந்து ஒதுக்கிவிடுவார்களோ என்று தயங்குகிறேன்.",
+        parentGuide: "'இல்லை' (Saying No) என்று தைரியமாகச் சொல்லும் சுயமரியாதையையும், சரியான நண்பர்களைத் தேர்ந்தெடுக்கும் விழுமியத்தையும் நட்பாக விவாதியுங்கள்."
+      },
+      {
+        title: "4. திடீர் கோபம் & மனம் விட்டுப் பேசாத நிலை",
+        teenMind: "நான் சொல்வதைப் பெற்றோர்கள் முழுமையாகக் கேட்காமலேயே அறிவுரை சொல்ல ஆரம்பித்துவிடுகிறார்கள்.",
+        parentGuide: "முதல் 10 நிமிடங்கள் எந்தத் தீர்ப்பும் சொல்லாமல் காது கொடுத்துக் கேளுங்கள் (Active Listening). அவர்கள் அமைதியான பிறகு உங்கள் கருத்தைப் பகிருங்கள்."
+      }
+    ];
+
+    function renderTeenScenarios() {
+      const grid = document.getElementById("teen-scenarios-grid");
+      grid.innerHTML = "";
+      TEEN_SCENARIOS.forEach(sc => {
+        grid.innerHTML += `
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3">
+            <h4 class="text-sm sm:text-base font-extrabold text-slate-900 tamil">${sc.title}</h4>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs tamil">
+              <span class="font-extrabold text-dc-amber block mb-0.5">இளைஞரின் மனநிலை (How Teen Thinks):</span>
+              <p class="text-slate-700">${sc.teenMind}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs tamil">
+              <span class="font-extrabold text-dc-teal block mb-0.5">பெற்றோர் வழிகாட்டுதல் (How Parent Should Guide):</span>
+              <p class="text-slate-700">${sc.parentGuide}</p>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function updateBudgetSimulator() {
+      const amount = parseInt(document.getElementById("budget-slider").value, 10);
+      const needs = Math.round(amount * 0.4);
+      const savings = Math.round(amount * 0.25);
+      const skills = Math.round(amount * 0.25);
+      const charity = Math.round(amount * 0.1);
+
+      document.getElementById("budget-display-val").textContent = `₹${amount.toLocaleString("en-IN")}`;
+      document.getElementById("sim-needs").textContent = `₹${needs.toLocaleString("en-IN")}`;
+      document.getElementById("sim-savings").textContent = `₹${savings.toLocaleString("en-IN")}`;
+      document.getElementById("sim-skills").textContent = `₹${skills.toLocaleString("en-IN")}`;
+      document.getElementById("sim-charity").textContent = `₹${charity.toLocaleString("en-IN")}`;
+      document.getElementById("sim-yearly-note").innerHTML =
+        `1 ஆண்டில் உங்கள் சேமிப்பு: <strong>₹${(savings * 12).toLocaleString("en-IN")}</strong> | திறன் முதலீடு: <strong>₹${(skills * 12).toLocaleString("en-IN")}</strong> | சமூக உதவி: <strong>₹${(charity * 12).toLocaleString("en-IN")}</strong>!`;
+    }
+
+    // 10. CENTER ADMIN REGISTRY VIEW
+    function renderAdminRegistry() {
+      const container = document.getElementById("admin-registry-list");
+      container.innerHTML = "";
+      Object.values(db).forEach(u => {
+        const progressPct = Math.min(100, Math.round(((u.activitiesDone || 0) / 10) * 100));
+        const card = document.createElement("div");
+        card.className = "p-5 rounded-2xl border border-slate-200 hover:border-dc-teal bg-slate-50/50 flex flex-col justify-between gap-4 transition";
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-dc-teal text-white text-xs font-extrabold tracking-wide">${u.id}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-dc-amberLight text-dc-amber text-xs font-bold">Stage: ${u.stage}</span>
+            </div>
+            <h4 class="text-base font-extrabold text-slate-900 tamil">${u.parentName}</h4>
+            <p class="text-xs font-semibold text-slate-600 tamil">குழந்தை: ${u.childName} • Mobile: ${u.mobile}</p>
+            
+            <!-- Progress Bar -->
+            <div class="mt-3">
+              <div class="flex justify-between text-[11px] font-bold text-slate-600 mb-1">
+                <span>Progress (${u.activitiesDone || 0} Tasks)</span>
+                <span>${progressPct}%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                <div class="h-full bg-emerald-600 rounded-full" style="width: ${progressPct}%"></div>
+              </div>
+            </div>
+          </div>
+          <button onclick="loginById('${u.id}')" class="w-full py-2.5 rounded-xl btn-teal text-white text-xs font-bold flex items-center justify-center gap-1.5">
+            <span>இந்த ID-யில் உள்நுழை</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        `;
+        container.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>
